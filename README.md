@@ -1,16 +1,14 @@
-<!-- # Hackathon
-IISc Bangalore ArtPark CodeForge hackathon repo -->
-
 # 🧠 AI-Adaptive Onboarding Engine
 
 > **ARTPARK CodeForge Hackathon Submission**
-> An AI-driven, adaptive learning engine that parses a new hire's capabilities and dynamically maps a personalised training pathway to close role-specific skill gaps.
+> An AI-driven, adaptive learning engine that parses a hire's existing capabilities (beginner or experienced) and dynamically maps an optimized, personalized training pathway that skips known concepts and focuses only on role-specific skill gaps.
 
 ---
 
 ## 📋 Table of Contents
 
 - [Project Overview](#-project-overview)
+- [Implementation Roadmap](#-implementation-roadmap)
 - [System Architecture](#-system-architecture)
 - [Phase 1 — Data & Parsing Layer](#-phase-1--data--parsing-layer)
 - [Phase 2 — Skill Gap Engine](#-phase-2--skill-gap-engine)
@@ -21,7 +19,9 @@ IISc Bangalore ArtPark CodeForge hackathon repo -->
 - [Datasets](#-datasets)
 - [Evaluation Criteria Mapping](#-evaluation-criteria-mapping)
 - [Setup & Installation](#-setup--installation)
+- [Step-by-Step Implementation Guide](#-step-by-step-implementation-guide)
 - [Project Structure](#-project-structure)
+- [Submission Checklist](#-submission-checklist)
 - [Team](#-team)
 
 ---
@@ -45,6 +45,115 @@ Corporate onboarding today uses static, one-size-fits-all curricula. Experienced
 
 ---
 
+## 🗺️ Implementation Roadmap
+
+> A phased execution plan for the 48-hour hackathon sprint.
+
+### Overview timeline
+
+```
+ Sprint 1: Foundation (0–12h)      Sprint 2: Logic (12–24h)          Sprint 3: UI & Polish (24–48h)
+┌───────────────────────────────┬─────────────────────────────────┬───────────────────────────────┐
+│  P0: Scaffold   │  P1: Parsing│  P2: Gap    │  P3: Pathing     │  P5: UI    │  P4: RAG         │
+│  Project setup   │  Resume + JD│  Engine     │  Skill graph     │  Polish    │  Demo/Deck       │
+└──────────────────┴─────────────┴─────────────┴──────────────────┴────────────┴──────────────────┘
+```
+
+### Phase 0 — Project Scaffold
+
+| # | Task | Deliverable | Done? |
+|---|------|-------------|-------|
+| 0.1 | Initialize the repo, create folder structure | `app/`, `frontend/`, `data/`, `scripts/`, `tests/` dirs | ☐ |
+| 0.2 | Create `requirements.txt` with all Python deps | Installable venv | ☐ |
+| 0.3 | Create `frontend/package.json` with React + Tailwind | `npm install` works | ☐ |
+| 0.4 | Write a skeleton `app/main.py` with FastAPI health endpoint | `GET /health` returns `200` | ☐ |
+| 0.5 | Write `Dockerfile` + `docker-compose.yml` | `docker compose up` runs both services | ☐ |
+| 0.6 | Add `.env.example` | All env vars documented | ☐ |
+
+**Acceptance criteria:** `docker compose up --build` starts API (`:8000`) + UI (`:3000`) with no errors.
+
+---
+
+### Phase 1 — Data & Parsing Layer
+
+| # | Task | Deliverable |
+|---|------|-------------|
+| 1.1 | Implement `resume_parser.py` — LLM extracts skills, education, certs | Returns structured JSON |
+| 1.2 | Implement `jd_parser.py` — LLM extracts required/preferred skills | Returns structured JSON |
+| 1.3 | Implement `skill_normaliser.py` — map synonyms via embeddings + O\*NET | Canonical skill mapping |
+| 1.4 | Add sample test data (`sample_resume.pdf`, `sample_jd.txt`) | Repeatable manual tests |
+| 1.5 | Write unit tests for parsing pipeline | `pytest tests/test_parser.py` passes |
+
+**Acceptance criteria:** Given a sample resume + JD, the pipeline produces a normalised JSON profile for each.
+
+---
+
+### Phase 2 — Skill Gap Engine
+
+| # | Task | Deliverable |
+|---|------|-------------|
+| 2.1 | Implement `embedder.py` — encode skills via `all-MiniLM-L6-v2` | Embedding vectors |
+| 2.2 | Implement `gap_detector.py` — cosine similarity to find missing skills | Gap list with scores |
+| 2.3 | Implement priority ranker — required/preferred weight + O\*NET importance | Ranked gap list |
+| 2.4 | Write `test_gap_engine.py` | Unit tests pass |
+
+**Acceptance criteria:** Given two JSON profiles (candidate vs. role), returns a ranked list of skill gaps with severity scores.
+
+---
+
+### Phase 3 — Adaptive Pathing Algorithm
+
+| # | Task | Deliverable |
+|---|------|-------------|
+| 3.1 | Build `skill_graph.py` — DAG with prerequisite edges per domain | networkx DiGraph |
+| 3.2 | Implement `path_planner.py` — find missing ancestors + topological sort | Ordered learning path |
+| 3.3 | Create `data/catalog.json` — course modules with skills, duration, level | Ground-truth catalog |
+| 3.4 | Implement course mapper — match path nodes to catalog entries | Module-mapped path |
+| 3.5 | Write `test_path_planner.py` | Unit tests pass |
+
+**Acceptance criteria:** Given a gap list + candidate skills, returns an ordered list of catalog modules respecting prerequisites.
+
+---
+
+### Phase 4 — LLM Reasoning & Grounding
+
+| # | Task | Deliverable |
+|---|------|-------------|
+| 4.1 | Implement `rag.py` — vector-search catalog, inject as LLM context | RAG pipeline |
+| 4.2 | Implement `hallucination_guard.py` — validate cited module IDs | Validator |
+| 4.3 | Implement `reasoning_trace.py` — structured JSON trace per module | Trace objects |
+| 4.4 | Wire RAG + trace into the path planner pipeline | End-to-end pathway |
+
+**Acceptance criteria:** Every module in the final pathway has a reasoning trace, and zero module IDs are hallucinated.
+
+---
+
+### Phase 5 — Web UI
+
+| # | Task | Deliverable |
+|---|------|-------------|
+| 5.1 | Build `UploadPanel.jsx` — drag-and-drop for resume + JD | File upload works |
+| 5.2 | Build `GapAnalysis.jsx` — side-by-side skill comparison | Gap view renders |
+| 5.3 | Build `PathwayTimeline.jsx` — interactive module cards in order | Timeline renders |
+| 5.4 | Build `ReasoningPanel.jsx` — expandable trace per module | Trace panel works |
+| 5.5 | Wire API calls, loading states, error handling | Full end-to-end flow |
+| 5.6 | Polish: responsive layout, progress indicators, estimated hours | Clean design |
+
+**Acceptance criteria:** Upload resume + JD → see gap analysis → see learning pathway → expand reasoning trace.
+
+---
+
+### Phase 6 — Submission Deliverables
+
+| # | Task | Deliverable |
+|---|------|-------------|
+| 6.1 | Record 2–3 min demo video showing the full user journey | `.mp4` / YouTube link |
+| 6.2 | Create 5-slide presentation deck (structure defined below) | PDF / PPTX |
+| 6.3 | Final README polish — ensure setup instructions work cleanly | This file |
+| 6.4 | Final Docker verification — `docker compose up` from clean clone | Judges can run it |
+
+---
+
 ## 🏗️ System Architecture
 
 ```
@@ -62,6 +171,25 @@ Course Catalog (JSON) ───────────────────�
                                                                    │
                                                                    ▼
                                                       Web UI — Roadmap Visualiser
+```
+
+### Data flow
+
+```mermaid
+graph LR
+    A[Resume PDF] --> B(Resume Parser)
+    C[Job Description] --> D(JD Parser)
+    B --> E(Skill Normaliser)
+    D --> E
+    E --> F(Skill Gap Engine)
+    G[O*NET Taxonomy] --> E
+    F --> H(Adaptive Path Planner)
+    I[Skill Graph DAG] --> H
+    H --> J(RAG + LLM Layer)
+    K[Course Catalog] --> J
+    J --> L(Hallucination Guard)
+    L --> M[Personalised Pathway + Reasoning Trace]
+    M --> N[Web UI]
 ```
 
 ### Component overview
@@ -478,6 +606,137 @@ ollama pull llama3
 
 ---
 
+## 🔨 Step-by-Step Implementation Guide
+
+> Practical instructions for contributors to build each component from scratch.
+
+### Step 1 — Scaffold the project
+
+```bash
+# Create the full directory structure
+mkdir -p app/{parser,normaliser,gap_engine,path_planner,llm_layer,api}
+mkdir -p frontend/src/components
+mkdir -p data/onet scripts tests
+
+# Create __init__.py files so Python treats dirs as packages
+find app -type d -exec touch {}/__init__.py \;
+
+# Initialize FastAPI entry point
+cat > app/main.py << 'EOF'
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(title="Adaptive Onboarding Engine")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+EOF
+```
+
+### Step 2 — Build the parsers
+
+**`app/parser/resume_parser.py`** — Start with this template:
+
+```python
+import json
+from app.llm_layer.client import call_llm  # You'll implement this
+
+RESUME_PROMPT = """Extract the following from this resume in strict JSON format:
+{
+  "name": "<candidate name>",
+  "skills": [{"name": "<skill>", "years": <int>, "level": "beginner|intermediate|advanced"}],
+  "education": [{"degree": "<degree>", "field": "<field>", "year": <int>}],
+  "certifications": ["<cert1>"],
+  "previous_titles": ["<title1>"]
+}
+Return ONLY valid JSON. No markdown, no preamble.
+
+RESUME TEXT:
+{resume_text}
+"""
+
+def parse_resume(resume_text: str) -> dict:
+    response = call_llm(RESUME_PROMPT.format(resume_text=resume_text))
+    return json.loads(response)
+```
+
+**`app/parser/jd_parser.py`** — Same pattern, different prompt extracting `role_title`, `domain`, `required_skills`, `preferred_skills`, `seniority`.
+
+### Step 3 — Build the skill normaliser
+
+```python
+# app/normaliser/skill_normaliser.py
+from sentence_transformers import SentenceTransformer, util
+
+model = SentenceTransformer('all-MiniLM-L6-v2')
+
+# Load O*NET canonical skills (build this list from onet/ data)
+CANONICAL_SKILLS = ["Python", "Machine Learning", "Kubernetes", ...]  # from O*NET
+
+canonical_embeddings = model.encode(CANONICAL_SKILLS, convert_to_tensor=True)
+
+def normalise(raw_skill: str, threshold=0.80) -> dict:
+    emb = model.encode(raw_skill, convert_to_tensor=True)
+    sims = util.cos_sim(emb, canonical_embeddings)[0]
+    best_idx = sims.argmax().item()
+    best_score = sims[best_idx].item()
+    if best_score >= threshold:
+        return {"raw": raw_skill, "canonical": CANONICAL_SKILLS[best_idx], "confidence": round(best_score, 3)}
+    return {"raw": raw_skill, "canonical": raw_skill, "confidence": 0.0}  # keep as-is
+```
+
+### Step 4 — Build the gap engine
+
+Implement `gap_detector.py` using the code in [Phase 2](#-phase-2--skill-gap-engine) above, then add the priority ranker on top.
+
+### Step 5 — Build the adaptive path planner
+
+Implement `skill_graph.py` and `path_planner.py` using the code in [Phase 3](#-phase-3--adaptive-pathing-algorithm) above. Key steps:
+1. Define prerequisite edges for each domain (`technical`, `operational`, `desk_admin`)
+2. Build the DAG with `networkx`
+3. Implement ancestor traversal + topological sort
+4. Map each skill node to a `catalog.json` entry
+
+### Step 6 — Build the RAG + reasoning layer
+
+1. **Embed the catalog** — Use `all-MiniLM-L6-v2` to embed each module in `catalog.json`
+2. **Vector search** — For each gap skill, find the top-k matching catalog modules
+3. **Prompt the LLM** — Inject retrieved modules as context, ask for reasoning
+4. **Validate** — Run `hallucination_guard.py` to verify all cited module IDs exist
+5. **Return trace** — Structure the reasoning as JSON (see Phase 4 schema)
+
+### Step 7 — Wire the API endpoints
+
+```python
+# app/api/routes.py
+from fastapi import APIRouter, UploadFile, File
+
+router = APIRouter()
+
+@router.post("/analyze")
+async def analyze(resume: UploadFile = File(...), jd: UploadFile = File(...)):
+    # 1. Extract text from uploaded files
+    # 2. Parse resume + JD
+    # 3. Normalise skills
+    # 4. Detect gaps
+    # 5. Plan learning path
+    # 6. Generate reasoning traces
+    # 7. Return full pathway response
+    return {"pathway": [...], "gaps": [...], "candidate_profile": {...}}
+```
+
+### Step 8 — Build the React frontend
+
+Build four key components:
+1. **`UploadPanel.jsx`** — File inputs with drag-and-drop, calls `POST /analyze`
+2. **`GapAnalysis.jsx`** — Two-column view: candidate skills vs. role requirements
+3. **`PathwayTimeline.jsx`** — Ordered cards showing each module, duration, level
+4. **`ReasoningPanel.jsx`** — Expandable section per module showing the full trace
+
+---
+
 ## 📁 Project Structure
 
 ```
@@ -497,6 +756,7 @@ adaptive-onboarding-engine/
 │   │   ├── skill_graph.py       # DAG construction (networkx)
 │   │   └── path_planner.py      # Topological sort + course mapper
 │   └── llm_layer/
+│       ├── client.py            # LLM provider abstraction (Ollama/OpenAI)
 │       ├── rag.py               # Retrieval-augmented generation
 │       ├── reasoning_trace.py   # Structured trace generation
 │       └── hallucination_guard.py
@@ -525,11 +785,39 @@ adaptive-onboarding-engine/
 │   ├── test_gap_engine.py
 │   └── test_path_planner.py
 │
+├── .env.example                 # Environment variable template
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
 └── README.md
 ```
+
+---
+
+## ✅ Submission Checklist
+
+### A. GitHub Repository
+- [ ] Source code — fully documented and reproducible
+- [ ] `README.md` — setup instructions, dependencies, high-level logic overview
+- [ ] `Dockerfile` + `docker-compose.yml` — judges can run with `docker compose up`
+- [ ] `.env.example` — all environment variables documented
+
+### B. Video Demonstration (2–3 min)
+- [ ] Upload a resume + job description
+- [ ] Show parsed skills and gap analysis
+- [ ] Display generated learning pathway
+- [ ] Expand a module's reasoning trace
+- [ ] Re-run with a different profile to show adaptivity
+
+### C. Technical Presentation (5 slides only)
+
+| Slide | Content |
+|-------|---------|
+| **1. Solution Overview** | Value proposition and problem-solving approach |
+| **2. Architecture & Workflow** | System design, data flow, and UI/UX logic |
+| **3. Tech Stack & Models** | LLMs, embedding models, and frameworks used |
+| **4. Algorithms & Training** | Skill-extraction logic and adaptive pathing algorithm (graph-based / knowledge tracing) |
+| **5. Datasets & Metrics** | All public datasets cited + internal validation metrics |
 
 ---
 

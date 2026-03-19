@@ -1,0 +1,26 @@
+# === Core Framework ===
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+python-multipart==0.0.20
+python-dotenv==1.1.0
+
+# === LLM & Embeddings ===
+sentence-transformers==4.1.0
+faiss-cpu==1.11.0
+ollama==0.4.8
+
+# === NLP & Document Parsing ===
+PyMuPDF==1.25.5
+python-docx==1.1.2
+
+# === Skill Graph ===
+networkx==3.4.2
+
+# === Data & Utilities ===
+pydantic==2.11.1
+numpy==2.2.4
+pandas==2.2.3
+
+# === Testing ===
+pytest==8.3.5
+httpx==0.28.1

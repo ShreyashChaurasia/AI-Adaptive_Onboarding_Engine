@@ -1,6 +1,6 @@
 # 🧠 AI-Adaptive Onboarding Engine
 
-> **ARTPARK CodeForge Hackathon Submission**
+> **AI-Adaptive_Onboarding_Engine — ARTPARK CodeForge Submission**
 > An AI-driven, adaptive learning engine that parses a hire's existing capabilities (beginner or experienced) and dynamically maps an optimized, personalized training pathway that skips known concepts and focuses only on role-specific skill gaps.
 
 ---
@@ -195,7 +195,7 @@ graph LR
 ### Component overview
 
 ```
-adaptive-onboarding-engine/
+AI-Adaptive_Onboarding_Engine/
 ├── app/
 │   ├── parser/          # Resume + JD extraction (LLM-based)
 │   ├── normaliser/      # Skill taxonomy mapping (O*NET)
@@ -547,8 +547,8 @@ All datasets are publicly available and explicitly cited per hackathon rules.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-org/adaptive-onboarding-engine
-cd adaptive-onboarding-engine
+git clone https://github.com/your-org/AI-Adaptive_Onboarding_Engine
+cd AI-Adaptive_Onboarding_Engine
 ```
 
 ### 2. Backend setup
@@ -740,7 +740,7 @@ Build four key components:
 ## 📁 Project Structure
 
 ```
-adaptive-onboarding-engine/
+AI-Adaptive_Onboarding_Engine/
 │
 ├── app/
 │   ├── main.py                  # FastAPI entry point
@@ -840,4 +840,4 @@ This project was built for the ARTPARK CodeForge Hackathon. All pre-trained mode
 
 ---
 
-*Built with ❤️ for ARTPARK CodeForge Hackathon*
+*Built with ❤️ for AI-Adaptive_Onboarding_Engine — ARTPARK CodeForge Hackathon*

@@ -7,6 +7,7 @@ from fastapi import APIRouter, UploadFile, File, HTTPException
 from app.parser.resume_parser import parse_resume_file
 from app.parser.jd_parser import parse_jd_file
 from app.normaliser.skill_normaliser import normalise_many
+from app.gap_engine.gap_detector import run_gap_analysis
 
 router = APIRouter()
 
@@ -49,6 +50,35 @@ async def parse_documents(
             "normalised_candidate_skills": normalised_candidate,
             "normalised_role_skills": normalised_role,
         }
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")
+
+
+@router.post("/gap-analysis")
+async def gap_analysis(
+    resume: UploadFile = File(..., description="Resume file (PDF, DOCX, or TXT)"),
+    jd: UploadFile = File(..., description="Job description file (PDF, DOCX, or TXT)"),
+):
+    """
+    Full pipeline: parse documents → detect skill gaps → rank by priority.
+
+    Returns matched skills, ranked gaps, and coverage percentage.
+    """
+    try:
+        resume_bytes = await resume.read()
+        jd_bytes = await jd.read()
+
+        # Parse documents via LLM
+        candidate_profile = parse_resume_file(resume.filename, resume_bytes)
+        role_profile = parse_jd_file(jd.filename, jd_bytes)
+
+        # Run gap analysis
+        result = run_gap_analysis(candidate_profile, role_profile)
+
+        return result.model_dump()
 
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

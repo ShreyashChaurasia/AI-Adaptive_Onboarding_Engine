@@ -1,0 +1,42 @@
+ML ENGINEER — MID LEVEL
+Company: NeuralPath AI, Bangalore
+Department: Applied AI
+
+ABOUT THE ROLE
+We are looking for a Machine Learning Engineer to join our Applied AI team. You will design, 
+build, and deploy production-grade ML systems that power our core product features. This role 
+requires strong software engineering fundamentals combined with deep ML expertise.
+
+RESPONSIBILITIES
+- Design, train, and deploy machine learning models for NLP and recommendation systems
+- Build scalable data pipelines for model training and inference
+- Implement and maintain ML infrastructure using Docker, Kubernetes, and CI/CD pipelines
+- Collaborate with product and data teams to translate business requirements into ML solutions
+- Monitor model performance in production and implement retraining strategies
+- Write clean, tested, production-quality Python code
+
+REQUIRED SKILLS & QUALIFICATIONS
+- 3+ years of experience in machine learning or related field
+- Strong proficiency in Python and software engineering best practices
+- Experience with deep learning frameworks: PyTorch (strongly preferred) or TensorFlow
+- Hands-on experience with NLP (transformers, BERT, LLMs)
+- Proficiency in Docker and container orchestration (Kubernetes)
+- Experience building REST APIs (FastAPI or Flask)
+- Strong SQL skills and experience with data pipelines
+- Familiarity with MLOps tools (MLflow, Weights & Biases, or similar)
+- Experience with cloud platforms (AWS or GCP)
+- B.Tech/M.Tech in Computer Science, or equivalent experience
+
+PREFERRED SKILLS (NICE TO HAVE)
+- Experience with Kubernetes at scale
+- Knowledge of distributed training (Horovod, DeepSpeed)
+- Experience with RAG (Retrieval Augmented Generation) systems
+- Familiarity with vector databases (Pinecone, Weaviate, FAISS)
+- Publications or open-source contributions in ML/NLP
+- MLflow or Kubeflow experience
+
+BENEFITS
+- Competitive compensation
+- Remote-friendly with flexible hours
+- Conference and learning budget
+- Health insurance

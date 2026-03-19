@@ -1,8 +1,12 @@
 """
-API Routes — placeholder router for the onboarding engine.
+API Routes — document parsing and analysis endpoints.
 """
 
-from fastapi import APIRouter
+from fastapi import APIRouter, UploadFile, File, HTTPException
+
+from app.parser.resume_parser import parse_resume_file
+from app.parser.jd_parser import parse_jd_file
+from app.normaliser.skill_normaliser import normalise_many
 
 router = APIRouter()
 
@@ -11,3 +15,42 @@ router = APIRouter()
 def ping():
     """Simple ping endpoint to verify API routing."""
     return {"message": "pong"}
+
+
+@router.post("/parse")
+async def parse_documents(
+    resume: UploadFile = File(..., description="Resume file (PDF, DOCX, or TXT)"),
+    jd: UploadFile = File(..., description="Job description file (PDF, DOCX, or TXT)"),
+):
+    """
+    Parse a resume and job description, extract skills, and normalise them.
+
+    Returns structured candidate and role profiles with normalised skill names.
+    """
+    try:
+        # Read uploaded files
+        resume_bytes = await resume.read()
+        jd_bytes = await jd.read()
+
+        # Parse documents via LLM
+        candidate_profile = parse_resume_file(resume.filename, resume_bytes)
+        role_profile = parse_jd_file(jd.filename, jd_bytes)
+
+        # Normalise skills
+        candidate_skill_names = [s.name for s in candidate_profile.skills]
+        normalised_candidate = normalise_many(candidate_skill_names)
+
+        all_role_skills = role_profile.required_skills + role_profile.preferred_skills
+        normalised_role = normalise_many(all_role_skills)
+
+        return {
+            "candidate_profile": candidate_profile.model_dump(),
+            "role_profile": role_profile.model_dump(),
+            "normalised_candidate_skills": normalised_candidate,
+            "normalised_role_skills": normalised_role,
+        }
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")

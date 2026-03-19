@@ -1,32 +1,32 @@
-# 🧠 AI-Adaptive Onboarding Engine
+# AI-Adaptive Onboarding Engine
 
 > **AI-Adaptive_Onboarding_Engine — ARTPARK CodeForge Submission**
 > An AI-driven, adaptive learning engine that parses a hire's existing capabilities (beginner or experienced) and dynamically maps an optimized, personalized training pathway that skips known concepts and focuses only on role-specific skill gaps.
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
-- [Project Overview](#-project-overview)
-- [Implementation Roadmap](#-implementation-roadmap)
-- [System Architecture](#-system-architecture)
-- [Phase 1 — Data & Parsing Layer](#-phase-1--data--parsing-layer)
-- [Phase 2 — Skill Gap Engine](#-phase-2--skill-gap-engine)
-- [Phase 3 — Adaptive Pathing Algorithm](#-phase-3--adaptive-pathing-algorithm)
-- [Phase 4 — LLM Reasoning & Reliability](#-phase-4--llm-reasoning--reliability)
-- [Phase 5 — Web UI](#-phase-5--web-ui)
-- [Tech Stack](#-tech-stack)
-- [Datasets](#-datasets)
-- [Evaluation Criteria Mapping](#-evaluation-criteria-mapping)
-- [Setup & Installation](#-setup--installation)
-- [Step-by-Step Implementation Guide](#-step-by-step-implementation-guide)
-- [Project Structure](#-project-structure)
-- [Submission Checklist](#-submission-checklist)
+- [Project Overview](#project-overview)
+- [Implementation Roadmap](#implementation-roadmap)
+- [System Architecture](#system-architecture)
+- [Phase 1 — Data & Parsing Layer](#phase-1--data--parsing-layer)
+- [Phase 2 — Skill Gap Engine](#phase-2--skill-gap-engine)
+- [Phase 3 — Adaptive Pathing Algorithm](#phase-3--adaptive-pathing-algorithm)
+- [Phase 4 — LLM Reasoning & Reliability](#phase-4--llm-reasoning--reliability)
+- [Phase 5 — Web UI](#phase-5--web-ui)
+- [Tech Stack](#tech-stack)
+- [Datasets](#datasets)
+- [Evaluation Criteria Mapping](#evaluation-criteria-mapping)
+- [Setup & Installation](#setup--installation)
+- [Step-by-Step Implementation Guide](#step-by-step-implementation-guide)
+- [Project Structure](#project-structure)
+- [Submission Checklist](#submission-checklist)
 - [Team](#-team)
 
 ---
 
-## 🎯 Project Overview
+## Project Overview
 
 Corporate onboarding today uses static, one-size-fits-all curricula. Experienced hires waste time on content they already know; beginners get overwhelmed by advanced modules they are not ready for.
 
@@ -36,16 +36,16 @@ Corporate onboarding today uses static, one-size-fits-all curricula. Experienced
 
 | Capability | Description |
 |---|---|
-| 📄 Intelligent parsing | LLM-powered extraction of skills, experience levels, and competencies from resumes and JDs |
-| 🔍 Semantic gap detection | Embedding-based skill matching to identify true gaps beyond keyword matching |
-| 🗺️ Adaptive path planning | Original graph-based algorithm using topological sort and prerequisite traversal |
-| 🔒 Grounded recommendations | RAG layer ensures all module recommendations cite the provided catalog only |
-| 💡 Reasoning trace | Every module assignment includes a structured explanation of why it was chosen |
-| 🌐 Cross-domain support | Separate skill graphs for technical, desk-based, and operational/labour roles |
+| Intelligent parsing | LLM-powered extraction of skills, experience levels, and competencies from resumes and JDs |
+| Semantic gap detection | Embedding-based skill matching to identify true gaps beyond keyword matching |
+| Adaptive path planning | Original graph-based algorithm using topological sort and prerequisite traversal |
+| Grounded recommendations | RAG layer ensures all module recommendations cite the provided catalog only |
+| Reasoning trace | Every module assignment includes a structured explanation of why it was chosen |
+| Cross-domain support | Separate skill graphs for technical, desk-based, and operational/labour roles |
 
 ---
 
-## 🗺️ Implementation Roadmap
+## Implementation Roadmap
 
 > A phased execution plan for the 48-hour hackathon sprint.
 
@@ -63,12 +63,12 @@ Corporate onboarding today uses static, one-size-fits-all curricula. Experienced
 
 | # | Task | Deliverable | Done? |
 |---|------|-------------|-------|
-| 0.1 | Initialize the repo, create folder structure | `app/`, `frontend/`, `data/`, `scripts/`, `tests/` dirs | ☐ |
-| 0.2 | Create `requirements.txt` with all Python deps | Installable venv | ☐ |
-| 0.3 | Create `frontend/package.json` with React + Tailwind | `npm install` works | ☐ |
-| 0.4 | Write a skeleton `app/main.py` with FastAPI health endpoint | `GET /health` returns `200` | ☐ |
-| 0.5 | Write `Dockerfile` + `docker-compose.yml` | `docker compose up` runs both services | ☐ |
-| 0.6 | Add `.env.example` | All env vars documented | ☐ |
+| 0.1 | Initialize the repo, create folder structure | `app/`, `frontend/`, `data/`, `scripts/`, `tests/` dirs | [ ] |
+| 0.2 | Create `requirements.txt` with all Python deps | Installable venv | [ ] |
+| 0.3 | Create `frontend/package.json` with React + Tailwind | `npm install` works | [ ] |
+| 0.4 | Write a skeleton `app/main.py` with FastAPI health endpoint | `GET /health` returns `200` | [ ] |
+| 0.5 | Write `Dockerfile` + `docker-compose.yml` | `docker compose up` runs both services | [ ] |
+| 0.6 | Add `.env.example` | All env vars documented | [ ] |
 
 **Acceptance criteria:** `docker compose up --build` starts API (`:8000`) + UI (`:3000`) with no errors.
 
@@ -154,7 +154,7 @@ Corporate onboarding today uses static, one-size-fits-all curricula. Experienced
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
 Resume (PDF/DOCX) ──┐
@@ -214,7 +214,7 @@ AI-Adaptive_Onboarding_Engine/
 
 ---
 
-## 📥 Phase 1 — Data & Parsing Layer
+## Phase 1 — Data & Parsing Layer
 
 > **Goal:** Convert raw documents into structured, comparable skill profiles.
 
@@ -272,7 +272,7 @@ Both documents use different vocabularies (`ML` vs `machine learning`, `K8s` vs 
 
 ---
 
-## 🔍 Phase 2 — Skill Gap Engine
+## Phase 2 — Skill Gap Engine
 
 > **Goal:** Compare candidate profile against role requirements to produce a ranked gap list.
 
@@ -314,10 +314,10 @@ priority_score = (required_weight * 0.5) + (onet_importance * 0.3) + (prereq_dep
 
 ---
 
-## 🗺️ Phase 3 — Adaptive Pathing Algorithm
+## Phase 3 — Adaptive Pathing Algorithm
 
 > **Goal:** Generate an ordered, prerequisite-respecting learning path from the gap list.
-> ⚠️ This is original implementation — the core of the judging criterion.
+> Important: This is original implementation — the core of the judging criterion.
 
 ### 3.1 Skill graph (DAG)
 
@@ -398,7 +398,7 @@ Each skill in the ordered path is mapped to a catalog module. The LLM explains t
 
 ---
 
-## 🔒 Phase 4 — LLM Reasoning & Reliability
+## Phase 4 — LLM Reasoning & Reliability
 
 > **Goal:** Ground all recommendations in the catalog and produce a reasoning trace for every module.
 > Addresses **25% of the total score** (Grounding 15% + Reasoning Trace 10%).
@@ -453,7 +453,7 @@ Every module in the pathway includes a structured JSON reasoning trace surfaced 
 
 ---
 
-## 🖥️ Phase 5 — Web UI
+## Phase 5 — Web UI
 
 > **Goal:** A clear, functional interface for document upload and pathway visualisation.
 
@@ -485,7 +485,7 @@ Upload Resume + JD
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Tool / Library |
 |---|---|
@@ -501,7 +501,7 @@ Upload Resume + JD
 
 ---
 
-## 📊 Datasets
+## Datasets
 
 All datasets are publicly available and explicitly cited per hackathon rules.
 
@@ -521,7 +521,7 @@ All datasets are publicly available and explicitly cited per hackathon rules.
 
 ---
 
-## 📐 Evaluation Criteria Mapping
+## Evaluation Criteria Mapping
 
 | Criterion | Weight | How we address it |
 |---|---|---|
@@ -535,7 +535,7 @@ All datasets are publicly available and explicitly cited per hackathon rules.
 
 ---
 
-## ⚙️ Setup & Installation
+## Setup & Installation
 
 ### Prerequisites
 
@@ -606,7 +606,7 @@ ollama pull llama3
 
 ---
 
-## 🔨 Step-by-Step Implementation Guide
+## Step-by-Step Implementation Guide
 
 > Practical instructions for contributors to build each component from scratch.
 
@@ -737,7 +737,7 @@ Build four key components:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 AI-Adaptive_Onboarding_Engine/
@@ -794,7 +794,7 @@ AI-Adaptive_Onboarding_Engine/
 
 ---
 
-## ✅ Submission Checklist
+## Submission Checklist
 
 ### A. GitHub Repository
 - [ ] Source code — fully documented and reproducible
@@ -821,9 +821,9 @@ AI-Adaptive_Onboarding_Engine/
 
 ---
 
-## 📽️ Demo
+## Demo
 
-> 📹 [Watch the 2-minute demo video](#) *(link to be added before submission)*
+> [Watch the 2-minute demo video](#) *(link to be added before submission)*
 
 The demo covers:
 1. Uploading a resume + job description
@@ -834,10 +834,10 @@ The demo covers:
 
 ---
 
-## 📜 License
+## License
 
 This project was built for the ARTPARK CodeForge Hackathon. All pre-trained models and datasets are used under their respective open-source licenses and are cited above.
 
 ---
 
-*Built with ❤️ for AI-Adaptive_Onboarding_Engine — ARTPARK CodeForge Hackathon*
+*Built for AI-Adaptive_Onboarding_Engine — ARTPARK CodeForge Hackathon*

@@ -1,0 +1,41 @@
+PRIYA SHARMA
+Email: priya.sharma@email.com | Phone: +91-9876543210 | LinkedIn: linkedin.com/in/priyasharma
+
+SUMMARY
+Data Scientist with 3+ years of experience in machine learning, data analysis, and building 
+end-to-end ML pipelines. Proficient in Python, SQL, and cloud-based deployments. Passionate 
+about applying AI to solve real-world business problems.
+
+EXPERIENCE
+
+Data Scientist | TechCorp Analytics, Bangalore
+June 2022 — Present (2 years)
+- Built and deployed ML models for customer churn prediction using Scikit-learn and XGBoost, 
+  achieving 92% accuracy
+- Designed ETL pipelines using Apache Spark and Airflow to process 10M+ records daily
+- Created interactive dashboards in Tableau for executive stakeholders
+- Collaborated with cross-functional teams using Agile/Scrum methodology
+
+Junior Data Analyst | DataViz Solutions, Hyderabad
+July 2020 — May 2022 (2 years)
+- Performed data cleaning and exploratory analysis using Pandas and NumPy
+- Wrote complex SQL queries for business reporting across PostgreSQL databases
+- Automated weekly reports using Python scripts, reducing manual effort by 60%
+- Assisted in A/B testing and statistical analysis for product features
+
+EDUCATION
+
+B.Tech in Computer Science | IIT Hyderabad | 2020
+- GPA: 8.5/10
+- Relevant coursework: Statistics, Linear Algebra, Machine Learning, Database Systems
+
+SKILLS
+- Programming: Python (3 years), SQL (3 years), R (1 year)
+- ML/AI: Scikit-learn, XGBoost, Pandas, NumPy, basic TensorFlow
+- Data: Apache Spark, Tableau, ETL Pipelines, PostgreSQL
+- Cloud: AWS (EC2, S3, Lambda), basic Docker
+- Other: Git, Agile, Scrum, Technical Writing
+
+CERTIFICATIONS
+- AWS Cloud Practitioner (2023)
+- Google Data Analytics Professional Certificate (2021)

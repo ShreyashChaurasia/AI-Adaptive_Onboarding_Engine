@@ -1,5 +1,5 @@
 """
-API Routes — document parsing and analysis endpoints.
+API Routes — document parsing, gap analysis, and learning path endpoints.
 """
 
 from fastapi import APIRouter, UploadFile, File, HTTPException
@@ -8,6 +8,7 @@ from app.parser.resume_parser import parse_resume_file
 from app.parser.jd_parser import parse_jd_file
 from app.normaliser.skill_normaliser import normalise_many
 from app.gap_engine.gap_detector import run_gap_analysis
+from app.path_planner.path_planner import run_path_planner
 
 router = APIRouter()
 
@@ -79,6 +80,39 @@ async def gap_analysis(
         result = run_gap_analysis(candidate_profile, role_profile)
 
         return result.model_dump()
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")
+
+
+@router.post("/learning-path")
+async def learning_path(
+    resume: UploadFile = File(..., description="Resume file (PDF, DOCX, or TXT)"),
+    jd: UploadFile = File(..., description="Job description file (PDF, DOCX, or TXT)"),
+):
+    """
+    Full pipeline: parse → gap analysis → adaptive path planning.
+
+    Returns an ordered learning pathway with catalog-mapped modules
+    that respects prerequisite ordering.
+    """
+    try:
+        resume_bytes = await resume.read()
+        jd_bytes = await jd.read()
+
+        # Parse documents via LLM
+        candidate_profile = parse_resume_file(resume.filename, resume_bytes)
+        role_profile = parse_jd_file(jd.filename, jd_bytes)
+
+        # Run gap analysis
+        gap_result = run_gap_analysis(candidate_profile, role_profile)
+
+        # Run path planner
+        path_result = run_path_planner(gap_result, candidate_profile)
+
+        return path_result.model_dump()
 
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

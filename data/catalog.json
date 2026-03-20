@@ -1,0 +1,488 @@
+[
+  {
+    "id": "MOD-001",
+    "skill": "Python basics",
+    "title": "Introduction to Python Programming",
+    "duration_hours": 6,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-002",
+    "skill": "SQL",
+    "title": "SQL Fundamentals for Data Querying",
+    "duration_hours": 5,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-003",
+    "skill": "Git",
+    "title": "Version Control with Git & GitHub",
+    "duration_hours": 3,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-004",
+    "skill": "Linux",
+    "title": "Linux Command Line Essentials",
+    "duration_hours": 4,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-005",
+    "skill": "HTML",
+    "title": "HTML5 Fundamentals",
+    "duration_hours": 3,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-006",
+    "skill": "CSS",
+    "title": "Modern CSS & Responsive Design",
+    "duration_hours": 4,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": ["HTML"]
+  },
+  {
+    "id": "MOD-007",
+    "skill": "JavaScript",
+    "title": "JavaScript Programming Fundamentals",
+    "duration_hours": 8,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": ["HTML", "CSS"]
+  },
+  {
+    "id": "MOD-008",
+    "skill": "TypeScript",
+    "title": "TypeScript for Typed JavaScript Development",
+    "duration_hours": 5,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["JavaScript"]
+  },
+  {
+    "id": "MOD-009",
+    "skill": "React",
+    "title": "Building User Interfaces with React",
+    "duration_hours": 10,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["JavaScript"]
+  },
+  {
+    "id": "MOD-010",
+    "skill": "NumPy",
+    "title": "Numerical Computing with NumPy",
+    "duration_hours": 4,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": ["Python basics"]
+  },
+  {
+    "id": "MOD-011",
+    "skill": "Pandas",
+    "title": "Data Manipulation with Pandas",
+    "duration_hours": 6,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": ["Python basics", "NumPy"]
+  },
+  {
+    "id": "MOD-012",
+    "skill": "Data Cleaning",
+    "title": "Data Cleaning & Preprocessing Techniques",
+    "duration_hours": 5,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Pandas"]
+  },
+  {
+    "id": "MOD-013",
+    "skill": "Statistics",
+    "title": "Statistics for Data Science",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["NumPy"]
+  },
+  {
+    "id": "MOD-014",
+    "skill": "Data Visualization",
+    "title": "Data Visualization with Matplotlib & Seaborn",
+    "duration_hours": 5,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Pandas"]
+  },
+  {
+    "id": "MOD-015",
+    "skill": "Machine Learning",
+    "title": "Machine Learning Foundations",
+    "duration_hours": 12,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Data Cleaning", "Statistics"]
+  },
+  {
+    "id": "MOD-016",
+    "skill": "Scikit-learn",
+    "title": "Practical ML with Scikit-learn",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Machine Learning"]
+  },
+  {
+    "id": "MOD-017",
+    "skill": "Deep Learning",
+    "title": "Deep Learning Theory & Practice",
+    "duration_hours": 10,
+    "level": "advanced",
+    "domain": "technical",
+    "prerequisites": ["Machine Learning"]
+  },
+  {
+    "id": "MOD-018",
+    "skill": "PyTorch",
+    "title": "Deep Learning with PyTorch",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Deep Learning", "Python basics", "NumPy"]
+  },
+  {
+    "id": "MOD-019",
+    "skill": "TensorFlow",
+    "title": "Deep Learning with TensorFlow & Keras",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Deep Learning", "Python basics", "NumPy"]
+  },
+  {
+    "id": "MOD-020",
+    "skill": "Natural Language Processing",
+    "title": "NLP Fundamentals & Text Processing",
+    "duration_hours": 10,
+    "level": "advanced",
+    "domain": "technical",
+    "prerequisites": ["Deep Learning"]
+  },
+  {
+    "id": "MOD-021",
+    "skill": "Computer Vision",
+    "title": "Computer Vision & Image Processing",
+    "duration_hours": 10,
+    "level": "advanced",
+    "domain": "technical",
+    "prerequisites": ["Deep Learning"]
+  },
+  {
+    "id": "MOD-022",
+    "skill": "REST APIs",
+    "title": "Designing RESTful APIs",
+    "duration_hours": 4,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": ["Python basics"]
+  },
+  {
+    "id": "MOD-023",
+    "skill": "FastAPI",
+    "title": "Building APIs with FastAPI",
+    "duration_hours": 6,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Python basics", "REST APIs"]
+  },
+  {
+    "id": "MOD-024",
+    "skill": "Docker",
+    "title": "Containerisation with Docker",
+    "duration_hours": 6,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Linux"]
+  },
+  {
+    "id": "MOD-025",
+    "skill": "Kubernetes",
+    "title": "Container Orchestration with Kubernetes",
+    "duration_hours": 10,
+    "level": "advanced",
+    "domain": "technical",
+    "prerequisites": ["Docker"]
+  },
+  {
+    "id": "MOD-026",
+    "skill": "CI/CD",
+    "title": "Continuous Integration & Deployment Pipelines",
+    "duration_hours": 5,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Git", "Docker"]
+  },
+  {
+    "id": "MOD-027",
+    "skill": "AWS",
+    "title": "AWS Cloud Practitioner Essentials",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Linux"]
+  },
+  {
+    "id": "MOD-028",
+    "skill": "MLflow",
+    "title": "Experiment Tracking with MLflow",
+    "duration_hours": 4,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Machine Learning", "Python basics"]
+  },
+  {
+    "id": "MOD-029",
+    "skill": "MLOps",
+    "title": "MLOps — Productionising ML Models",
+    "duration_hours": 10,
+    "level": "advanced",
+    "domain": "technical",
+    "prerequisites": ["Machine Learning", "Docker", "CI/CD"]
+  },
+  {
+    "id": "MOD-030",
+    "skill": "LLM",
+    "title": "Large Language Models — Concepts & Usage",
+    "duration_hours": 6,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Deep Learning", "Natural Language Processing"]
+  },
+  {
+    "id": "MOD-031",
+    "skill": "Prompt Engineering",
+    "title": "Prompt Engineering for LLMs",
+    "duration_hours": 4,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["LLM"]
+  },
+  {
+    "id": "MOD-032",
+    "skill": "RAG",
+    "title": "Retrieval-Augmented Generation Pipelines",
+    "duration_hours": 6,
+    "level": "advanced",
+    "domain": "technical",
+    "prerequisites": ["LLM", "Vector Databases"]
+  },
+  {
+    "id": "MOD-033",
+    "skill": "Vector Databases",
+    "title": "Vector Databases & Similarity Search",
+    "duration_hours": 4,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["Python basics"]
+  },
+  {
+    "id": "MOD-034",
+    "skill": "Cybersecurity",
+    "title": "Introduction to Cybersecurity",
+    "duration_hours": 6,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": ["Linux"]
+  },
+  {
+    "id": "MOD-035",
+    "skill": "System Design",
+    "title": "System Design Fundamentals",
+    "duration_hours": 8,
+    "level": "advanced",
+    "domain": "technical",
+    "prerequisites": ["REST APIs", "Docker"]
+  },
+  {
+    "id": "MOD-036",
+    "skill": "Data Engineering",
+    "title": "Data Engineering Pipelines",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["SQL", "Python basics", "Data Cleaning"]
+  },
+  {
+    "id": "MOD-037",
+    "skill": "Unit Testing",
+    "title": "Unit Testing & Test Automation",
+    "duration_hours": 4,
+    "level": "beginner",
+    "domain": "technical",
+    "prerequisites": ["Python basics"]
+  },
+  {
+    "id": "MOD-038",
+    "skill": "Microservices",
+    "title": "Microservices Architecture",
+    "duration_hours": 8,
+    "level": "advanced",
+    "domain": "technical",
+    "prerequisites": ["REST APIs", "Docker"]
+  },
+  {
+    "id": "MOD-039",
+    "skill": "Excel",
+    "title": "Advanced Microsoft Excel",
+    "duration_hours": 4,
+    "level": "beginner",
+    "domain": "desk_admin",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-040",
+    "skill": "Project Management",
+    "title": "Project Management Fundamentals (PMP Intro)",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "desk_admin",
+    "prerequisites": ["Excel"]
+  },
+  {
+    "id": "MOD-041",
+    "skill": "Business Analysis",
+    "title": "Business Analysis & Requirements Gathering",
+    "duration_hours": 6,
+    "level": "intermediate",
+    "domain": "desk_admin",
+    "prerequisites": ["Excel"]
+  },
+  {
+    "id": "MOD-042",
+    "skill": "Financial Analysis",
+    "title": "Financial Analysis & Modelling",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "desk_admin",
+    "prerequisites": ["Excel", "Accounting"]
+  },
+  {
+    "id": "MOD-043",
+    "skill": "Accounting",
+    "title": "Accounting Principles & Practices",
+    "duration_hours": 6,
+    "level": "beginner",
+    "domain": "desk_admin",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-044",
+    "skill": "Salesforce",
+    "title": "Salesforce CRM Administration",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "desk_admin",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-045",
+    "skill": "SAP",
+    "title": "SAP ERP Fundamentals",
+    "duration_hours": 10,
+    "level": "intermediate",
+    "domain": "desk_admin",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-046",
+    "skill": "Safety Compliance",
+    "title": "Workplace Safety & Compliance Training",
+    "duration_hours": 4,
+    "level": "beginner",
+    "domain": "operational",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-047",
+    "skill": "Quality Control",
+    "title": "Quality Control & Inspection Methods",
+    "duration_hours": 6,
+    "level": "intermediate",
+    "domain": "operational",
+    "prerequisites": ["Safety Compliance"]
+  },
+  {
+    "id": "MOD-048",
+    "skill": "Lean Manufacturing",
+    "title": "Lean Manufacturing & Process Optimisation",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "operational",
+    "prerequisites": ["Quality Control"]
+  },
+  {
+    "id": "MOD-049",
+    "skill": "Six Sigma",
+    "title": "Six Sigma Green Belt Certification Prep",
+    "duration_hours": 10,
+    "level": "advanced",
+    "domain": "operational",
+    "prerequisites": ["Quality Control", "Lean Manufacturing"]
+  },
+  {
+    "id": "MOD-050",
+    "skill": "Supply Chain Management",
+    "title": "Supply Chain Management Essentials",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "operational",
+    "prerequisites": ["Safety Compliance"]
+  },
+  {
+    "id": "MOD-051",
+    "skill": "Inventory Management",
+    "title": "Inventory Management & Warehousing",
+    "duration_hours": 5,
+    "level": "beginner",
+    "domain": "operational",
+    "prerequisites": ["Supply Chain Management"]
+  },
+  {
+    "id": "MOD-052",
+    "skill": "Preventive Maintenance",
+    "title": "Preventive Maintenance Planning",
+    "duration_hours": 4,
+    "level": "beginner",
+    "domain": "operational",
+    "prerequisites": ["Safety Compliance"]
+  },
+  {
+    "id": "MOD-053",
+    "skill": "CAD Design",
+    "title": "Computer-Aided Design Fundamentals",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "domain": "operational",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-054",
+    "skill": "Node.js",
+    "title": "Server-Side JavaScript with Node.js",
+    "duration_hours": 6,
+    "level": "intermediate",
+    "domain": "technical",
+    "prerequisites": ["JavaScript"]
+  }
+]

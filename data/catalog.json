@@ -1,0 +1,282 @@
+[
+  {
+    "id": "MOD-001",
+    "skill": "Python",
+    "title": "Python Programming Fundamentals",
+    "duration_hours": 8,
+    "level": "beginner",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-002",
+    "skill": "SQL",
+    "title": "SQL for Data Professionals",
+    "duration_hours": 6,
+    "level": "beginner",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-003",
+    "skill": "Statistics",
+    "title": "Statistics & Probability for Data Science",
+    "duration_hours": 10,
+    "level": "beginner",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-004",
+    "skill": "NumPy",
+    "title": "Numerical Computing with NumPy",
+    "duration_hours": 4,
+    "level": "beginner",
+    "prerequisites": ["Python"]
+  },
+  {
+    "id": "MOD-005",
+    "skill": "Pandas",
+    "title": "Data Manipulation with Pandas",
+    "duration_hours": 6,
+    "level": "beginner",
+    "prerequisites": ["Python"]
+  },
+  {
+    "id": "MOD-006",
+    "skill": "Data Cleaning",
+    "title": "Data Cleaning & Preprocessing",
+    "duration_hours": 5,
+    "level": "intermediate",
+    "prerequisites": ["Pandas", "NumPy"]
+  },
+  {
+    "id": "MOD-007",
+    "skill": "Data Visualization",
+    "title": "Data Visualization Principles",
+    "duration_hours": 5,
+    "level": "intermediate",
+    "prerequisites": ["Pandas"]
+  },
+  {
+    "id": "MOD-008",
+    "skill": "Machine Learning",
+    "title": "Machine Learning Foundations",
+    "duration_hours": 12,
+    "level": "intermediate",
+    "prerequisites": ["Python", "Statistics", "NumPy"]
+  },
+  {
+    "id": "MOD-009",
+    "skill": "Scikit-learn",
+    "title": "Practical ML with Scikit-learn",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "prerequisites": ["Machine Learning"]
+  },
+  {
+    "id": "MOD-010",
+    "skill": "Deep Learning",
+    "title": "Deep Learning Foundations",
+    "duration_hours": 14,
+    "level": "intermediate",
+    "prerequisites": ["Machine Learning"]
+  },
+  {
+    "id": "MOD-011",
+    "skill": "PyTorch",
+    "title": "Deep Learning with PyTorch",
+    "duration_hours": 10,
+    "level": "intermediate",
+    "prerequisites": ["Deep Learning"]
+  },
+  {
+    "id": "MOD-012",
+    "skill": "TensorFlow",
+    "title": "Deep Learning with TensorFlow",
+    "duration_hours": 10,
+    "level": "intermediate",
+    "prerequisites": ["Deep Learning"]
+  },
+  {
+    "id": "MOD-013",
+    "skill": "Natural Language Processing",
+    "title": "NLP Fundamentals & Applications",
+    "duration_hours": 12,
+    "level": "advanced",
+    "prerequisites": ["Deep Learning"]
+  },
+  {
+    "id": "MOD-014",
+    "skill": "Transformers",
+    "title": "Transformer Architectures Deep Dive",
+    "duration_hours": 8,
+    "level": "advanced",
+    "prerequisites": ["Natural Language Processing"]
+  },
+  {
+    "id": "MOD-015",
+    "skill": "BERT",
+    "title": "BERT & Pre-trained Language Models",
+    "duration_hours": 6,
+    "level": "advanced",
+    "prerequisites": ["Natural Language Processing"]
+  },
+  {
+    "id": "MOD-016",
+    "skill": "LLM",
+    "title": "Large Language Models in Practice",
+    "duration_hours": 10,
+    "level": "advanced",
+    "prerequisites": ["Natural Language Processing"]
+  },
+  {
+    "id": "MOD-017",
+    "skill": "RAG",
+    "title": "Retrieval-Augmented Generation Systems",
+    "duration_hours": 8,
+    "level": "advanced",
+    "prerequisites": ["LLM"]
+  },
+  {
+    "id": "MOD-018",
+    "skill": "Vector Databases",
+    "title": "Vector Databases for AI Applications",
+    "duration_hours": 5,
+    "level": "advanced",
+    "prerequisites": ["RAG"]
+  },
+  {
+    "id": "MOD-019",
+    "skill": "Prompt Engineering",
+    "title": "Prompt Engineering & LLM Optimization",
+    "duration_hours": 4,
+    "level": "intermediate",
+    "prerequisites": ["LLM"]
+  },
+  {
+    "id": "MOD-020",
+    "skill": "Docker",
+    "title": "Containerization with Docker",
+    "duration_hours": 6,
+    "level": "beginner",
+    "prerequisites": ["Linux"]
+  },
+  {
+    "id": "MOD-021",
+    "skill": "Kubernetes",
+    "title": "Container Orchestration with Kubernetes",
+    "duration_hours": 12,
+    "level": "intermediate",
+    "prerequisites": ["Docker"]
+  },
+  {
+    "id": "MOD-022",
+    "skill": "REST APIs",
+    "title": "Building REST APIs",
+    "duration_hours": 5,
+    "level": "beginner",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-023",
+    "skill": "FastAPI",
+    "title": "Production APIs with FastAPI",
+    "duration_hours": 6,
+    "level": "intermediate",
+    "prerequisites": ["Python", "REST APIs"]
+  },
+  {
+    "id": "MOD-024",
+    "skill": "MLOps",
+    "title": "MLOps & Model Lifecycle Management",
+    "duration_hours": 10,
+    "level": "advanced",
+    "prerequisites": ["Machine Learning", "Docker"]
+  },
+  {
+    "id": "MOD-025",
+    "skill": "MLflow",
+    "title": "Experiment Tracking with MLflow",
+    "duration_hours": 5,
+    "level": "intermediate",
+    "prerequisites": ["MLOps"]
+  },
+  {
+    "id": "MOD-026",
+    "skill": "CI/CD",
+    "title": "Continuous Integration & Deployment Pipelines",
+    "duration_hours": 6,
+    "level": "intermediate",
+    "prerequisites": ["Docker", "Git"]
+  },
+  {
+    "id": "MOD-027",
+    "skill": "Data Engineering",
+    "title": "Data Engineering Foundations",
+    "duration_hours": 10,
+    "level": "intermediate",
+    "prerequisites": ["SQL", "Data Cleaning"]
+  },
+  {
+    "id": "MOD-028",
+    "skill": "Apache Spark",
+    "title": "Big Data Processing with Apache Spark",
+    "duration_hours": 10,
+    "level": "advanced",
+    "prerequisites": ["Data Engineering"]
+  },
+  {
+    "id": "MOD-029",
+    "skill": "AWS",
+    "title": "AWS Cloud for ML Engineers",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "prerequisites": ["Docker"]
+  },
+  {
+    "id": "MOD-030",
+    "skill": "Linux",
+    "title": "Linux Essentials for Engineers",
+    "duration_hours": 4,
+    "level": "beginner",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-031",
+    "skill": "Git",
+    "title": "Version Control with Git",
+    "duration_hours": 3,
+    "level": "beginner",
+    "prerequisites": []
+  },
+  {
+    "id": "MOD-032",
+    "skill": "Computer Vision",
+    "title": "Computer Vision with Deep Learning",
+    "duration_hours": 10,
+    "level": "advanced",
+    "prerequisites": ["Deep Learning"]
+  },
+  {
+    "id": "MOD-033",
+    "skill": "ETL Pipelines",
+    "title": "Building ETL Pipelines",
+    "duration_hours": 8,
+    "level": "intermediate",
+    "prerequisites": ["Data Engineering"]
+  },
+  {
+    "id": "MOD-034",
+    "skill": "Tableau",
+    "title": "Data Dashboards with Tableau",
+    "duration_hours": 5,
+    "level": "intermediate",
+    "prerequisites": ["Data Visualization"]
+  },
+  {
+    "id": "MOD-035",
+    "skill": "System Design",
+    "title": "System Design for Scalable Applications",
+    "duration_hours": 12,
+    "level": "advanced",
+    "prerequisites": ["Microservices"]
+  }
+]

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gap Analysis - Onboarding Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary": "#ffffff",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed": "#111c2d",
+              "secondary-container": "#6063ee",
+              "on-primary": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "on-primary-container": "#79849a",
+              "surface-container-low": "#f2f4f6",
+              "inverse-primary": "#bcc7de",
+              "surface-container": "#eceef0",
+              "surface-dim": "#d8dadc",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "tertiary-container": "#00201c",
+              "surface": "#f7f9fb",
+              "background": "#f7f9fb",
+              "outline": "#76777d",
+              "outline-variant": "#c6c6cd",
+              "on-surface": "#191c1e",
+              "on-secondary-fixed": "#07006c",
+              "tertiary-fixed": "#71f8e4",
+              "on-background": "#191c1e",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-container": "#fffbff",
+              "surface-container-highest": "#e0e3e5",
+              "on-surface-variant": "#45464d",
+              "tertiary": "#000000",
+              "primary-container": "#111c2d",
+              "secondary": "#4648d4",
+              "surface-tint": "#545f73",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#009485",
+              "on-tertiary-fixed": "#00201c",
+              "on-secondary-fixed-variant": "#2f2ebe",
+              "primary": "#000000",
+              "error-container": "#ffdad6",
+              "inverse-on-surface": "#eff1f3",
+              "surface-container-high": "#e6e8ea",
+              "primary-fixed-dim": "#bcc7de",
+              "on-primary-fixed-variant": "#3c475a",
+              "secondary-fixed": "#e1e0ff",
+              "secondary-fixed-dim": "#c0c1ff",
+              "on-tertiary-fixed-variant": "#005048",
+              "tertiary-fixed-dim": "#4fdbc8",
+              "surface-bright": "#f7f9fb",
+              "on-error": "#ffffff",
+              "primary-fixed": "#d8e3fb"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        background: rgba(96, 99, 238, 0.1);
+        backdrop-filter: blur(12px);
+      }
+      .ambient-shadow {
+        shadow: 0 8px 24px rgba(25, 28, 30, 0.04);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200/50 dark:border-slate-800/50 docked full-width top-0 z-50 fixed w-full">
+<div class="flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white font-headline">Onboarding Engine</span>
+<div class="hidden md:flex gap-6">
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">Projects</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">Analytics</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">Archive</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-all active:opacity-80 scale-95">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-all active:opacity-80 scale-95">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User profile" data-alt="Corporate professional headshot for user profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAROZO2eZgmOX_9Qgb5o8xcY8IukZvEtbV4yQ3PjuHtoqiqMYMhQ8R3-2t_WbygeWn3vtJBR90ieWSvl_M8RFeSXdzxwhsaCmu5PBSacgXd4SW_IGSi4487_vY_4z_-MYnYPnpNjkgCRsIo2bFmST7FxmQiFssreFRvxd_nVgB6_ItgvyXik4pAx-kqu26hhz30VjzKd_xmyWqd12mr74-h9xuG9qwNv-o8nT0o5gN-SbAwul92ZDMK6BFvh6hys-o9IS9j090T8eoM"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="bg-slate-100 dark:bg-slate-950 h-screen w-64 fixed left-0 top-0 pt-16 z-40 hidden md:block">
+<div class="flex flex-col gap-2 p-4 w-64 h-full">
+<div class="mb-6 px-2">
+<h2 class="font-manrope font-bold text-lg text-slate-900 dark:text-white">Project Alpha</h2>
+<p class="text-[10px] font-inter font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">AI Processing Active</p>
+</div>
+<nav class="flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer active:scale-[0.98] transition-transform duration-200 group">
+<span class="material-symbols-outlined text-lg">upload_file</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Upload</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer active:scale-[0.98] transition-transform duration-200 group">
+<span class="material-symbols-outlined text-lg">sync_alt</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Processing</span>
+</div>
+<!-- Active Tab: Gap Analysis -->
+<div class="flex items-center gap-3 px-3 py-2 text-indigo-700 dark:text-indigo-300 bg-white dark:bg-slate-900 rounded-lg shadow-sm font-bold cursor-pointer active:scale-[0.98] transition-transform duration-200">
+<span class="material-symbols-outlined text-lg">compare</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Gap Analysis</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer active:scale-[0.98] transition-transform duration-200 group">
+<span class="material-symbols-outlined text-lg">timeline</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Pathway</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer active:scale-[0.98] transition-transform duration-200 group">
+<span class="material-symbols-outlined text-lg">terminal</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Reasoning</span>
+</div>
+</nav>
+<div class="mt-auto pb-8">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-headline font-bold text-sm tracking-wide flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span>Export Report</span>
+<span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-20 p-8 min-h-screen">
+<header class="mb-10">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest mb-1 block">Phase 5.2</span>
+<h1 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface">Gap Analysis View</h1>
+<p class="text-on-surface-variant mt-2 max-w-2xl">A curated comparison of candidate proficiency against structural role requirements, identified through neural cross-referencing.</p>
+</div>
+<div class="flex gap-4">
+<div class="text-right">
+<p class="text-xs text-on-surface-variant font-medium">Aggregate Fit Score</p>
+<p class="text-3xl font-headline font-bold text-secondary">78.4%</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Layout for Analysis -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Comparison Grid (Primary Component) -->
+<div class="col-span-12 lg:col-span-9 bg-surface-container-low rounded-xl p-1 overflow-hidden">
+<div class="grid grid-cols-12 bg-surface-container-lowest rounded-lg overflow-hidden">
+<!-- Table Header -->
+<div class="col-span-12 grid grid-cols-12 px-6 py-4 bg-surface-container-highest/30 items-center">
+<div class="col-span-4 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Core Competency</div>
+<div class="col-span-3 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Candidate Skill</div>
+<div class="col-span-3 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Role Requirement</div>
+<div class="col-span-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant text-right">Severity</div>
+</div>
+<!-- Row 1: High Match -->
+<div class="col-span-12 grid grid-cols-12 px-6 py-6 border-b border-outline-variant/10 hover:bg-surface-container/20 transition-colors">
+<div class="col-span-4 flex flex-col gap-1">
+<span class="font-headline font-bold text-on-surface">Cloud Architecture</span>
+<span class="text-[10px] w-fit px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-container font-bold uppercase tracking-tighter">Technical</span>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-medium">AWS / GCP Mastery</span>
+</div>
+</div>
+<div class="col-span-3">
+<span class="text-sm text-on-surface-variant">Advanced Infrastructure</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="text-xs font-bold text-on-surface-variant">Low Gap</span>
+</div>
+</div>
+<!-- Row 2: Amber Gap -->
+<div class="col-span-12 grid grid-cols-12 px-6 py-6 border-b border-outline-variant/10 hover:bg-surface-container/20 transition-colors bg-amber-50/10">
+<div class="col-span-4 flex flex-col gap-1">
+<span class="font-headline font-bold text-on-surface">Strategic Planning</span>
+<span class="text-[10px] w-fit px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-bold uppercase tracking-tighter">Operational</span>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-amber-500 text-sm">warning</span>
+<span class="text-sm font-medium">Project Coordination</span>
+</div>
+</div>
+<div class="col-span-3">
+<span class="text-sm text-on-surface-variant">Long-term Roadmap Vision</span>
+</div>
+<div class="col-span-2 text-right">
+<div class="flex flex-col items-end">
+<span class="text-xs font-bold text-amber-600">Moderate</span>
+<span class="text-[10px] text-on-surface-variant">O*NET: 4.8 Importance</span>
+</div>
+</div>
+</div>
+<!-- Row 3: Red Gap -->
+<div class="col-span-12 grid grid-cols-12 px-6 py-6 border-b border-outline-variant/10 hover:bg-surface-container/20 transition-colors bg-error-container/5">
+<div class="col-span-4 flex flex-col gap-1">
+<span class="font-headline font-bold text-on-surface">Data Science Lifecycle</span>
+<span class="text-[10px] w-fit px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-container font-bold uppercase tracking-tighter">Technical</span>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-sm">cancel</span>
+<span class="text-sm font-medium">Foundational Python</span>
+</div>
+</div>
+<div class="col-span-3">
+<span class="text-sm text-on-surface-variant">PyTorch / TensorFlow Deep Learning</span>
+</div>
+<div class="col-span-2 text-right">
+<div class="flex flex-col items-end">
+<span class="text-xs font-bold text-error">Critical</span>
+<span class="text-[10px] text-on-surface-variant">O*NET: 5.0 Importance</span>
+</div>
+</div>
+</div>
+<!-- Row 4: High Match -->
+<div class="col-span-12 grid grid-cols-12 px-6 py-6 border-b border-outline-variant/10 hover:bg-surface-container/20 transition-colors">
+<div class="col-span-4 flex flex-col gap-1">
+<span class="font-headline font-bold text-on-surface">Agile Methodologies</span>
+<span class="text-[10px] w-fit px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-bold uppercase tracking-tighter">Process</span>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-medium">Scrum Master Certified</span>
+</div>
+</div>
+<div class="col-span-3">
+<span class="text-sm text-on-surface-variant">Team Velocity Management</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="text-xs font-bold text-on-surface-variant">No Gap</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Insights Column -->
+<div class="col-span-12 lg:col-span-3 flex flex-col gap-6">
+<!-- AI Reasoning Glass Card -->
+<div class="glass-effect rounded-xl p-6 border border-white/20">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary text-xl">auto_awesome</span>
+<h3 class="font-headline font-bold text-on-surface">AI Inference</h3>
+</div>
+<p class="text-xs text-on-surface leading-relaxed italic">
+                        "The candidate exhibits strong foundational technical skills but lacks specialized experience in deep learning frameworks required for Phase 2 of the project lifecycle. Strategic alignment is present but requires maturation in roadmap execution."
+                    </p>
+<div class="mt-4 pt-4 border-t border-white/10">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Confidence Level</span>
+<span class="text-[10px] font-bold text-on-tertiary-container">92%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-high rounded-full">
+<div class="h-full bg-tertiary-fixed rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+<!-- Skill Summary Widget -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<h3 class="font-headline font-bold text-sm text-on-surface mb-4">Classification Mix</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-xs font-medium">Technical</span>
+</div>
+<span class="text-xs font-bold">60%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="text-xs font-medium">Operational</span>
+</div>
+<span class="text-xs font-bold">25%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-surface-dim"></div>
+<span class="text-xs font-medium">Process</span>
+</div>
+<span class="text-xs font-bold">15%</span>
+</div>
+</div>
+</div>
+<!-- Action Card -->
+<div class="bg-primary-container text-white rounded-xl p-6">
+<h3 class="font-headline font-bold text-sm mb-2">Training Recommender</h3>
+<p class="text-xs text-on-primary-container mb-4">Bridge the Data Science Gap with these curated modules.</p>
+<ul class="space-y-2 mb-6">
+<li class="flex items-center gap-2 text-xs">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+                            Advanced PyTorch Patterns
+                        </li>
+<li class="flex items-center gap-2 text-xs">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+                            MLOps for Architects
+                        </li>
+</ul>
+<button class="w-full py-2 bg-white text-primary rounded font-bold text-[10px] uppercase tracking-widest hover:bg-surface-container-low transition-colors">Assign Learning Path</button>
+</div>
+</div>
+<!-- Learning Path Timeline (Visualizing the Fix) -->
+<div class="col-span-12 bg-surface-container-low rounded-xl p-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="font-headline font-bold text-xl">Proposed Remediation Path</h2>
+<p class="text-xs text-on-surface-variant">The chronological sequence to bridge identified performance gaps.</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-lowest text-[10px] font-bold rounded-full border border-outline-variant/20 uppercase tracking-tighter">Q3 Completion Target</span>
+</div>
+</div>
+<div class="relative flex justify-between items-start">
+<!-- Spine -->
+<div class="absolute top-[18px] left-0 w-full h-[2px] bg-outline-variant/30 -z-0"></div>
+<!-- Milestone 1 -->
+<div class="relative z-10 flex flex-col items-center text-center w-48">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed-dim border-4 border-surface flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-sm font-bold">history_edu</span>
+</div>
+<h4 class="text-sm font-headline font-bold">Assessment</h4>
+<p class="text-[10px] text-on-surface-variant mt-1">Deep-dive technical interview validation.</p>
+<span class="mt-2 text-[10px] font-bold text-on-tertiary-container uppercase">Completed</span>
+</div>
+<!-- Milestone 2 -->
+<div class="relative z-10 flex flex-col items-center text-center w-48">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed-dim border-4 border-surface flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-sm font-bold">auto_stories</span>
+</div>
+<h4 class="text-sm font-headline font-bold">Skill Upskill</h4>
+<p class="text-[10px] text-on-surface-variant mt-1">Intensive 4-week PyTorch bootcamp.</p>
+<span class="mt-2 text-[10px] font-bold text-secondary uppercase">In Progress</span>
+</div>
+<!-- Milestone 3 -->
+<div class="relative z-10 flex flex-col items-center text-center w-48">
+<div class="w-10 h-10 rounded-full bg-surface-dim border-4 border-surface flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-sm font-bold">assignment_turned_in</span>
+</div>
+<h4 class="text-sm font-headline font-bold">Practical Pilot</h4>
+<p class="text-[10px] text-on-surface-variant mt-1">Sandbox project lead roles.</p>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Future</span>
+</div>
+<!-- Milestone 4 -->
+<div class="relative z-10 flex flex-col items-center text-center w-48">
+<div class="w-10 h-10 rounded-full bg-surface-dim border-4 border-surface flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-sm font-bold">verified_user</span>
+</div>
+<h4 class="text-sm font-headline font-bold">Role Certification</h4>
+<p class="text-[10px] text-on-surface-variant mt-1">Final executive panel review.</p>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Future</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Summary for Mobile/Tablets -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant/10 p-4 flex justify-between items-center z-50">
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Selected Candidate</p>
+<p class="text-sm font-bold">Alex Chen</p>
+</div>
+<button class="bg-secondary text-white px-6 py-2 rounded-lg text-xs font-bold font-headline">View Reasoning</button>
+</div>
+</main>
+<!-- BottomNavBar for Mobile (Visible only on small screens) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface shadow-2xl z-50 px-6 py-2 flex justify-around items-center border-t border-outline-variant/10">
+<div class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="text-[10px] font-bold uppercase">Upload</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-indigo-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">compare</span>
+<span class="text-[10px] font-bold uppercase">Gaps</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">timeline</span>
+<span class="text-[10px] font-bold uppercase">Path</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-[10px] font-bold uppercase">AI Trace</span>
+</div>
+</nav>
+</body></html>

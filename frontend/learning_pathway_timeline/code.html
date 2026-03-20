@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pathway Timeline - Onboarding Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary": "#ffffff",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed": "#111c2d",
+              "secondary-container": "#6063ee",
+              "on-primary": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "on-primary-container": "#79849a",
+              "surface-container-low": "#f2f4f6",
+              "inverse-primary": "#bcc7de",
+              "surface-container": "#eceef0",
+              "surface-dim": "#d8dadc",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "tertiary-container": "#00201c",
+              "surface": "#f7f9fb",
+              "background": "#f7f9fb",
+              "outline": "#76777d",
+              "outline-variant": "#c6c6cd",
+              "on-surface": "#191c1e",
+              "on-secondary-fixed": "#07006c",
+              "tertiary-fixed": "#71f8e4",
+              "on-background": "#191c1e",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-container": "#fffbff",
+              "surface-container-highest": "#e0e3e5",
+              "on-surface-variant": "#45464d",
+              "tertiary": "#000000",
+              "primary-container": "#111c2d",
+              "secondary": "#4648d4",
+              "surface-tint": "#545f73",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#009485",
+              "on-tertiary-fixed": "#00201c",
+              "on-secondary-fixed-variant": "#2f2ebe",
+              "primary": "#000000",
+              "error-container": "#ffdad6",
+              "inverse-on-surface": "#eff1f3",
+              "surface-container-high": "#e6e8ea",
+              "primary-fixed-dim": "#bcc7de",
+              "on-primary-fixed-variant": "#3c475a",
+              "secondary-fixed": "#e1e0ff",
+              "secondary-fixed-dim": "#c0c1ff",
+              "on-tertiary-fixed-variant": "#005048",
+              "tertiary-fixed-dim": "#4fdbc8",
+              "surface-bright": "#f7f9fb",
+              "on-error": "#ffffff",
+              "primary-fixed": "#d8e3fb"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+      }
+      .timeline-path {
+        background: linear-gradient(to bottom, transparent, #c6c6cd 10%, #c6c6cd 90%, transparent);
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200/50 dark:border-slate-800/50 docked full-width top-0 z-50 flex justify-between items-center w-full px-6 py-3 fixed">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white font-headline">Onboarding Engine</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">Projects</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">Analytics</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">Archive</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-all active:opacity-80 scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-all active:opacity-80 scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ml-2 border border-slate-300">
+<img alt="User profile" data-alt="User professional portrait avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAROZO2eZgmOX_9Qgb5o8xcY8IukZvEtbV4yQ3PjuHtoqiqMYMhQ8R3-2t_WbygeWn3vtJBR90ieWSvl_M8RFeSXdzxwhsaCmu5PBSacgXd4SW_IGSi4487_vY_4z_-MYnYPnpNjkgCRsIo2bFmST7FxmQiFssreFRvxd_nVgB6_ItgvyXik4pAx-kqu26hhz30VjzKd_xmyWqd12mr74-h9xuG9qwNv-o8nT0o5gN-SbAwul92ZDMK6BFvh6hys-o9IS9j090T8eoM"/>
+</div>
+</div>
+</nav>
+<div class="flex pt-16">
+<!-- SideNavBar -->
+<aside class="bg-slate-100 dark:bg-slate-950 h-screen w-64 fixed left-0 top-0 pt-16 border-r border-slate-200/30 dark:border-slate-800/30">
+<div class="flex flex-col gap-2 p-4 w-64 h-full">
+<div class="mb-6 px-2">
+<h2 class="font-manrope font-bold text-lg text-slate-900 dark:text-white">Project Alpha</h2>
+<p class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">AI Processing Active</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer active:scale-[0.98] hover:translate-x-1 transition-transform duration-200 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg group">
+<span class="material-symbols-outlined text-xl">upload_file</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Upload</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer active:scale-[0.98] hover:translate-x-1 transition-transform duration-200 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg group">
+<span class="material-symbols-outlined text-xl">sync_alt</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Processing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer active:scale-[0.98] hover:translate-x-1 transition-transform duration-200 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg group">
+<span class="material-symbols-outlined text-xl">compare</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Gap Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer active:scale-[0.98] hover:translate-x-1 transition-transform duration-200 text-indigo-700 dark:text-indigo-300 bg-white dark:bg-slate-900 rounded-lg shadow-sm font-bold group">
+<span class="material-symbols-outlined text-xl">timeline</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Pathway</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer active:scale-[0.98] hover:translate-x-1 transition-transform duration-200 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg group">
+<span class="material-symbols-outlined text-xl">terminal</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Reasoning</span>
+</a>
+</nav>
+<div class="mt-auto pb-4">
+<button class="w-full bg-primary text-white py-3 rounded-lg font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all active:scale-95 shadow-md">
+                        Export Report
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 p-12 bg-surface min-h-screen">
+<header class="mb-12 max-w-4xl">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Phase 5.3</span>
+</div>
+<h1 class="font-headline text-4xl font-extrabold text-on-surface tracking-tight mb-4">The Pathway Timeline</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl font-body leading-relaxed">
+                    A curated sequential learning journey designed by AI to bridge the identified skill gaps for Project Alpha.
+                </p>
+</header>
+<!-- Progress Visualization Hero Card -->
+<section class="mb-16 max-w-5xl">
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col md:flex-row items-center gap-12 shadow-[0_8px_24px_rgba(25,28,30,0.04)] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary-container/5 rounded-full -mr-20 -mt-20"></div>
+<div class="relative z-10 w-full md:w-1/3">
+<div class="mb-2 flex items-end gap-1">
+<span class="text-5xl font-extrabold font-headline">42</span>
+<span class="text-on-surface-variant font-medium mb-1.5 tracking-tight text-xl">hours</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium uppercase tracking-widest">Estimated Total Time</p>
+</div>
+<div class="relative z-10 flex-1 w-full">
+<div class="flex justify-between items-center mb-4">
+<span class="font-semibold text-on-surface-variant text-sm">Overall Completion Pathway</span>
+<span class="text-on-tertiary-container font-bold text-sm bg-tertiary-fixed px-3 py-1 rounded-full">6 Modules Selected</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high rounded-lg overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-3/4 rounded-r-lg relative">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/20"></div>
+</div>
+</div>
+<div class="flex justify-between mt-3 text-[10px] font-bold text-on-surface-variant/60 tracking-widest uppercase">
+<span>Kickoff</span>
+<span>Mid-Point Assessment</span>
+<span>Certification Ready</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Vertical Timeline Section -->
+<section class="max-w-4xl relative">
+<!-- Timeline Spine -->
+<div class="absolute left-[27px] top-4 bottom-4 w-0.5 bg-outline-variant/30 timeline-path"></div>
+<!-- Timeline Items -->
+<div class="space-y-16">
+<!-- Module 1 -->
+<div class="relative pl-16 group">
+<!-- Dot -->
+<div class="absolute left-0 top-0 w-14 h-14 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-secondary-container ring-8 ring-secondary-container/10 z-10"></div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_16px_rgba(25,28,30,0.03)] border-l-4 border-secondary transition-all hover:-translate-y-1">
+<div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant/60 tracking-tighter mb-1 block">MODULE ID: AI-CORE-001</span>
+<h3 class="font-headline text-xl font-bold text-on-surface">Neural Architecture Fundamentals</h3>
+</div>
+<div class="flex gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Required</span>
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Beginner</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">
+                                Foundation level understanding of neural network layers, activation functions, and backpropagation optimization strategies for internal workflows.
+                            </p>
+<div class="flex items-center gap-6 pt-4 border-t border-surface-container-high">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<span class="text-xs font-semibold">8.5 Hours</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">school</span>
+<span class="text-xs font-semibold">Self-Paced Workshop</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Module 2 -->
+<div class="relative pl-16 group">
+<!-- Dot -->
+<div class="absolute left-0 top-0 w-14 h-14 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-secondary-fixed-dim ring-8 ring-secondary-fixed-dim/20 z-10"></div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_16px_rgba(25,28,30,0.03)] border-l-4 border-secondary-fixed-dim transition-all hover:-translate-y-1">
+<div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant/60 tracking-tighter mb-1 block">MODULE ID: DATA-ENG-042</span>
+<h3 class="font-headline text-xl font-bold text-on-surface">Scalable Pipeline Integration</h3>
+</div>
+<div class="flex gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Required</span>
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Intermediate</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">
+                                Advanced data ingestion patterns using Kafka and Spark. Focusing on latency reduction and data integrity during high-volume processing.
+                            </p>
+<div class="flex items-center gap-6 pt-4 border-t border-surface-container-high">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<span class="text-xs font-semibold">12 Hours</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">developer_mode</span>
+<span class="text-xs font-semibold">Hands-on Lab</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Module 3 (Reasoning Block Style) -->
+<div class="relative pl-16 group">
+<!-- Dot -->
+<div class="absolute left-0 top-0 w-14 h-14 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-surface-dim ring-8 ring-surface-dim/20 z-10"></div>
+</div>
+<div class="secondary-container bg-opacity-10 rounded-xl p-8 border border-secondary-container/20 glass-card transition-all hover:-translate-y-1">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary text-sm">auto_awesome</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary">AI Recommended Elective</span>
+</div>
+<div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant/60 tracking-tighter mb-1 block">MODULE ID: SOFT-ENG-091</span>
+<h3 class="font-headline text-xl font-bold text-on-surface">Cognitive Load &amp; UX Psychology</h3>
+</div>
+<div class="flex gap-2">
+<span class="bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Preferred</span>
+<span class="bg-secondary-container text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Advanced</span>
+</div>
+</div>
+<div class="bg-white/50 p-4 rounded-lg mb-6 border border-white/80">
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Recommendation Reasoning</h4>
+<p class="text-xs font-body italic text-on-surface-variant/80">
+                                    "Based on the project's complex dashboard requirements, understanding user cognitive constraints will improve feature adoption by 24%."
+                                </p>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<span class="text-xs font-semibold">6 Hours</span>
+</div>
+<button class="ml-auto text-secondary text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:opacity-70 transition-all">
+                                    Add to Path <span class="material-symbols-outlined text-sm">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Module 4 -->
+<div class="relative pl-16 group">
+<!-- Dot -->
+<div class="absolute left-0 top-0 w-14 h-14 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-surface-dim z-10"></div>
+</div>
+<div class="bg-surface-container-low opacity-60 rounded-xl p-6 border-l-4 border-outline-variant transition-all grayscale hover:grayscale-0 hover:opacity-100 hover:-translate-y-1">
+<div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant/60 tracking-tighter mb-1 block">MODULE ID: SEC-COMP-022</span>
+<h3 class="font-headline text-xl font-bold text-on-surface">Ethical AI Compliance</h3>
+</div>
+<div class="flex gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Required</span>
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Intermediate</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">
+                                Comprehensive overview of global AI regulations, bias mitigation frameworks, and privacy-preserving computation techniques.
+                            </p>
+<div class="flex items-center gap-6 pt-4 border-t border-surface-container-high">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<span class="text-xs font-semibold">15 Hours</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+<span class="text-xs font-semibold">Certification Path</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pathway Completion Card -->
+<div class="mt-20 ml-16 bg-primary-container p-10 rounded-2xl relative overflow-hidden group">
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/5 rounded-full group-hover:scale-150 transition-transform duration-700"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center gap-8 text-white">
+<div class="flex-1">
+<h2 class="font-headline text-3xl font-bold mb-2">Ready to Launch?</h2>
+<p class="text-on-primary-container font-medium text-lg">Finalize this learning pathway and assign it to the Project Alpha team members.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-8 py-4 bg-white text-primary font-bold rounded-lg hover:bg-opacity-90 transition-all active:scale-95 shadow-lg">
+                                Deploy Learning Path
+                            </button>
+<button class="px-8 py-4 border border-white/20 text-white font-bold rounded-lg hover:bg-white/10 transition-all active:scale-95">
+                                Edit Modules
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

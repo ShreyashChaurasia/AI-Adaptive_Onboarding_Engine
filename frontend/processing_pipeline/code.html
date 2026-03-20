@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Processing Engine - Phase 5.5</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#111c2d",
+                        "secondary-container": "#6063ee",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-container": "#79849a",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-primary": "#bcc7de",
+                        "surface-container": "#eceef0",
+                        "surface-dim": "#d8dadc",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#00201c",
+                        "surface": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "outline": "#76777d",
+                        "outline-variant": "#c6c6cd",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#07006c",
+                        "tertiary-fixed": "#71f8e4",
+                        "on-background": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-surface-variant": "#45464d",
+                        "tertiary": "#000000",
+                        "primary-container": "#111c2d",
+                        "secondary": "#4648d4",
+                        "surface-tint": "#545f73",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#009485",
+                        "on-tertiary-fixed": "#00201c",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "primary": "#000000",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "secondary-fixed": "#e1e0ff",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "on-tertiary-fixed-variant": "#005048",
+                        "tertiary-fixed-dim": "#4fdbc8",
+                        "surface-bright": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#d8e3fb"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .step-active {
+            box-shadow: 0 0 20px rgba(96, 99, 238, 0.15);
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200/50 dark:border-slate-800/50 docked full-width top-0 z-50 fixed flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white font-headline">Onboarding Engine</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 px-2 py-1 rounded" href="#">Projects</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 px-2 py-1 rounded" href="#">Analytics</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 px-2 py-1 rounded" href="#">Archive</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-slate-900 transition-all scale-95 active:opacity-80">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-slate-900 transition-all scale-95 active:opacity-80">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User profile" data-alt="Professional user profile avatar headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAROZO2eZgmOX_9Qgb5o8xcY8IukZvEtbV4yQ3PjuHtoqiqMYMhQ8R3-2t_WbygeWn3vtJBR90ieWSvl_M8RFeSXdzxwhsaCmu5PBSacgXd4SW_IGSi4487_vY_4z_-MYnYPnpNjkgCRsIo2bFmST7FxmQiFssreFRvxd_nVgB6_ItgvyXik4pAx-kqu26hhz30VjzKd_xmyWqd12mr74-h9xuG9qwNv-o8nT0o5gN-SbAwul92ZDMK6BFvh6hys-o9IS9j090T8eoM"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="bg-slate-100 dark:bg-slate-950 h-screen w-64 fixed left-0 top-0 pt-16 flex flex-col gap-2 p-4 z-40">
+<div class="mb-6 px-2">
+<h2 class="font-manrope font-bold text-lg text-slate-900 dark:text-white">Project Alpha</h2>
+<p class="text-[10px] font-inter font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">AI Processing Active</p>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200 rounded-lg cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-sm">upload_file</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Upload</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-indigo-700 dark:text-indigo-300 bg-white dark:bg-slate-900 rounded-lg shadow-sm font-bold hover:translate-x-1 transition-transform duration-200 cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-sm">sync_alt</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Processing</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200 rounded-lg cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-sm">compare</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Gap Analysis</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200 rounded-lg cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-sm">timeline</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Pathway</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200 rounded-lg cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Reasoning</span>
+</a>
+</div>
+<button class="mt-auto bg-primary text-white py-3 rounded-lg font-headline font-bold text-sm tracking-wide shadow-lg shadow-primary/10 active:scale-[0.98] transition-transform">
+            Export Report
+        </button>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-20 p-8 min-h-screen">
+<header class="mb-10 max-w-4xl">
+<h1 class="font-headline font-extrabold text-4xl text-on-surface tracking-tight mb-2">Processing Phase 5.5</h1>
+<p class="text-on-surface-variant font-body text-lg">Synchronizing multi-layer neural architecture for talent matching and trajectory mapping.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6 max-w-7xl">
+<!-- Pipeline Visualization (Central Large Section) -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<section class="bg-surface-container-low rounded-xl p-8 relative overflow-hidden">
+<div class="flex items-center justify-between mb-12">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-fixed rounded-lg">hub</span>
+<h3 class="font-headline font-bold text-xl">Core Intelligence Pipeline</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Live Computation</span>
+</div>
+</div>
+<!-- Vertical Timeline Spine -->
+<div class="relative ml-4">
+<div class="absolute left-4 top-0 bottom-0 w-[2px] bg-outline-variant opacity-20"></div>
+<!-- Step 1: Success -->
+<div class="relative flex gap-8 mb-12 items-start">
+<div class="z-10 w-8 h-8 rounded-full bg-on-tertiary-container flex items-center justify-center text-white ring-4 ring-white">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-lg border border-outline-variant/10 flex-1 shadow-sm">
+<div class="flex justify-between mb-1">
+<h4 class="font-headline font-bold text-sm">Parsing Resume &amp; JD</h4>
+<span class="text-[10px] font-bold text-on-tertiary-container uppercase tracking-tighter">Completed</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-3">LLM extraction identifying 42 unique entities.</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container w-full"></div>
+</div>
+</div>
+</div>
+<!-- Step 2: Success -->
+<div class="relative flex gap-8 mb-12 items-start">
+<div class="z-10 w-8 h-8 rounded-full bg-on-tertiary-container flex items-center justify-center text-white ring-4 ring-white">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-lg border border-outline-variant/10 flex-1 shadow-sm">
+<div class="flex justify-between mb-1">
+<h4 class="font-headline font-bold text-sm">Skill Normalisation</h4>
+<span class="text-[10px] font-bold text-on-tertiary-container uppercase tracking-tighter">Completed</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-3">O*NET mapping verified for 18 core technical competencies.</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container w-full"></div>
+</div>
+</div>
+</div>
+<!-- Step 3: Active -->
+<div class="relative flex gap-8 mb-12 items-start">
+<div class="z-10 w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-white ring-4 ring-secondary-fixed animate-pulse-soft">
+<span class="material-symbols-outlined text-lg">sync</span>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-lg border-2 border-secondary-container/20 flex-1 shadow-lg shadow-secondary-container/5 step-active">
+<div class="flex justify-between mb-1">
+<h4 class="font-headline font-bold text-sm text-secondary">Semantic Gap Detection</h4>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-tighter animate-pulse">Processing...</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-3">Calculating Cosine similarity vectors across talent-to-role multi-dimensional space.</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[68%] transition-all duration-1000"></div>
+</div>
+<!-- Micro Reasoning Block -->
+<div class="mt-4 p-3 bg-secondary-container/10 rounded-lg flex gap-3 items-center">
+<span class="material-symbols-outlined text-secondary text-sm">psychology</span>
+<p class="text-[11px] font-medium text-secondary">Analyzing latent skills: Software Architecture → Distributed Systems (89.4%)</p>
+</div>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="relative flex gap-8 mb-12 items-start opacity-40">
+<div class="z-10 w-8 h-8 rounded-full bg-surface-dim flex items-center justify-center text-on-surface-variant ring-4 ring-white">
+<span class="material-symbols-outlined text-lg">pending</span>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-lg border border-outline-variant/10 flex-1 shadow-sm">
+<div class="flex justify-between mb-1">
+<h4 class="font-headline font-bold text-sm">Adaptive Path Planning</h4>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Waiting</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-3">Graph-based sort to determine optimal learning trajectories.</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-surface-dim w-0"></div>
+</div>
+</div>
+</div>
+<!-- Step 5: Pending -->
+<div class="relative flex gap-8 items-start opacity-40">
+<div class="z-10 w-8 h-8 rounded-full bg-surface-dim flex items-center justify-center text-on-surface-variant ring-4 ring-white">
+<span class="material-symbols-outlined text-lg">description</span>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-lg border border-outline-variant/10 flex-1 shadow-sm">
+<div class="flex justify-between mb-1">
+<h4 class="font-headline font-bold text-sm">Reasoning Trace Generation</h4>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Waiting</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-3">Constructing RAG layer narratives for outcome transparency.</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-surface-dim w-0"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Terminal Logs & Status (Sidebar Content) -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Status Card -->
+<div class="bg-secondary-container/5 rounded-xl p-6 border border-secondary-container/10">
+<h4 class="font-headline font-bold text-sm mb-4 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">analytics</span>
+                        Processing Metrics
+                    </h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-xs text-on-surface-variant">Queue Load</span>
+<span class="text-xs font-bold">12%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-on-surface-variant">Tokens/sec</span>
+<span class="text-xs font-bold">1,240</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-on-surface-variant">Est. Time Remaining</span>
+<span class="text-xs font-bold text-secondary">14 seconds</span>
+</div>
+</div>
+</div>
+<!-- Live Log Terminal -->
+<div class="bg-primary-container rounded-xl overflow-hidden flex flex-col h-[400px]">
+<div class="bg-slate-800/50 px-4 py-2 flex items-center justify-between border-b border-white/5">
+<div class="flex gap-1.5">
+<div class="w-2 h-2 rounded-full bg-error/40"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim/40"></div>
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed/40"></div>
+</div>
+<span class="text-[10px] font-mono text-on-primary-container/60 uppercase">System_Log_v5.5</span>
+</div>
+<div class="p-4 font-mono text-[11px] leading-relaxed overflow-y-auto space-y-2 text-on-primary-container/80">
+<p><span class="text-tertiary-fixed">[08:42:01]</span> <span class="text-on-primary">INIT:</span> Initializing semantic engine cluster...</p>
+<p><span class="text-tertiary-fixed">[08:42:04]</span> <span class="text-on-primary">PARSER:</span> Resume successfully tokenized. 4,102 tokens found.</p>
+<p><span class="text-tertiary-fixed">[08:42:08]</span> <span class="text-on-primary">MODEL:</span> Loading skill taxonomy (O*NET 27.1)...</p>
+<p><span class="text-tertiary-fixed">[08:42:15]</span> <span class="text-on-primary">SYSTEM:</span> Mapping competency: <span class="text-secondary-fixed">PyTorch</span> → <span class="text-secondary-fixed">Deep Learning Architectures</span></p>
+<p><span class="text-tertiary-fixed">[08:42:22]</span> <span class="text-on-primary">SYSTEM:</span> Mapping competency: <span class="text-secondary-fixed">System Design</span> → <span class="text-secondary-fixed">Scalable Systems</span></p>
+<p><span class="text-tertiary-fixed">[08:42:31]</span> <span class="text-on-primary">ANALYSIS:</span> Commencing Cosine similarity comparison...</p>
+<p><span class="text-tertiary-fixed">[08:42:35]</span> <span class="text-secondary-fixed animate-pulse">LOGGING: Processing similarity matrix node #492...</span></p>
+<p><span class="text-tertiary-fixed">[08:42:36]</span> <span class="text-secondary-fixed animate-pulse">LOGGING: Resolving vector discrepancy in soft-skill cluster...</span></p>
+</div>
+</div>
+<!-- Adaptive Reasoning Preview (Glassmorphism) -->
+<div class="glass-card rounded-xl p-6 border border-white/40 shadow-xl shadow-slate-200/50">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h4 class="font-headline font-bold text-sm">Real-time Reasoning Trace</h4>
+</div>
+<p class="text-xs text-on-surface-variant italic leading-relaxed">
+                        "User displays advanced fluency in Python, however, the target JD requires High-Level Architecture documentation. Gap identified: Technical Communication v2. Recommendation: Module 4 Strategy."
+                    </p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-tertiary-fixed text-[10px] font-bold rounded-full text-on-tertiary-fixed">PYTHON_MASTERY</span>
+<span class="px-2 py-1 bg-secondary-fixed text-[10px] font-bold rounded-full text-on-secondary-fixed">GAP_DISCOVERED</span>
+<span class="px-2 py-1 bg-surface-container-high text-[10px] font-bold rounded-full text-on-surface-variant">RAG_LAYER_01</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating status for small screens (FAB-like but wider) -->
+<div class="fixed bottom-6 right-6 lg:hidden z-50">
+<button class="bg-secondary text-white px-6 py-4 rounded-full shadow-2xl flex items-center gap-3 active:scale-95 transition-all">
+<span class="material-symbols-outlined animate-spin">sync</span>
+<span class="font-bold text-sm tracking-tight">68% Processing</span>
+</button>
+</div>
+</body></html>

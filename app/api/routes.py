@@ -9,6 +9,7 @@ from app.parser.jd_parser import parse_jd_file
 from app.normaliser.skill_normaliser import normalise_many
 from app.gap_engine.gap_detector import run_gap_analysis
 from app.path_planner.path_planner import run_path_planner
+from app.llm_layer.reasoning_trace import generate_all_traces
 
 router = APIRouter()
 
@@ -93,10 +94,10 @@ async def learning_path(
     jd: UploadFile = File(..., description="Job description file (PDF, DOCX, or TXT)"),
 ):
     """
-    Full pipeline: parse → gap analysis → adaptive path planning.
+    Full pipeline: parse → gap analysis → adaptive path planning → reasoning traces.
 
-    Returns an ordered learning pathway with catalog-mapped modules
-    that respects prerequisite ordering.
+    Returns a grounded learning pathway with ordered modules, reasoning traces
+    for every step, and hallucination guard validation status.
     """
     try:
         resume_bytes = await resume.read()
@@ -112,9 +113,19 @@ async def learning_path(
         # Run path planner
         path_result = run_path_planner(gap_result, candidate_profile)
 
-        return path_result.model_dump()
+        # Generate reasoning traces + grounding validation
+        candidate_skill_names = [s.name for s in candidate_profile.skills]
+        grounded = generate_all_traces(
+            path_result=path_result,
+            gap_result=gap_result,
+            candidate_skills=candidate_skill_names,
+            use_llm=True,
+        )
+
+        return grounded.model_dump()
 
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")
+

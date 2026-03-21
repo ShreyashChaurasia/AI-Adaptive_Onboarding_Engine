@@ -70,7 +70,7 @@ Corporate onboarding today uses static, one-size-fits-all curricula. Experienced
 | 0.5 | Write `Dockerfile` + `docker-compose.yml` | `docker compose up` runs both services | [ ] |
 | 0.6 | Add `.env.example` | All env vars documented | [ ] |
 
-**Acceptance criteria:** `docker compose up --build` starts API (`:8000`) + UI (`:3000`) with no errors.
+**Acceptance criteria:** `docker compose up --build` starts API (`:8000`) + UI (`:3001`) with no errors.
 
 ---
 
@@ -573,7 +573,7 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd frontend
 npm install
-npm run dev     # Starts on http://localhost:3000
+npm run dev     # Starts on http://localhost:3001
 ```
 
 ### 4. Docker setup (recommended for judges)
@@ -581,7 +581,7 @@ npm run dev     # Starts on http://localhost:3000
 ```bash
 docker compose up --build
 # API  → http://localhost:8000
-# UI   → http://localhost:3000
+# UI   → http://localhost:3001
 ```
 
 ### 5. Environment variables

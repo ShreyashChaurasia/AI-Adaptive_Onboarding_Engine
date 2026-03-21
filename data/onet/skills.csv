@@ -1,126 +1,41 @@
-skill_id,skill_name,domain,category
-S001,Python,technical,Programming Languages
-S002,Java,technical,Programming Languages
-S003,JavaScript,technical,Programming Languages
-S004,TypeScript,technical,Programming Languages
-S005,C++,technical,Programming Languages
-S006,C#,technical,Programming Languages
-S007,Go,technical,Programming Languages
-S008,Rust,technical,Programming Languages
-S009,R,technical,Programming Languages
-S010,SQL,technical,Databases
-S011,NoSQL,technical,Databases
-S012,PostgreSQL,technical,Databases
-S013,MongoDB,technical,Databases
-S014,MySQL,technical,Databases
-S015,Redis,technical,Databases
-S016,Machine Learning,technical,AI / ML
-S017,Deep Learning,technical,AI / ML
-S018,Natural Language Processing,technical,AI / ML
-S019,Computer Vision,technical,AI / ML
-S020,PyTorch,technical,AI / ML
-S021,TensorFlow,technical,AI / ML
-S022,Scikit-learn,technical,AI / ML
-S023,Pandas,technical,Data
-S024,NumPy,technical,Data
-S025,Data Cleaning,technical,Data
-S026,Data Visualization,technical,Data
-S027,Statistics,technical,Data
-S028,Data Engineering,technical,Data
-S029,Apache Spark,technical,Data
-S030,ETL Pipelines,technical,Data
-S031,Docker,technical,DevOps
-S032,Kubernetes,technical,DevOps
-S033,CI/CD,technical,DevOps
-S034,AWS,technical,Cloud
-S035,Azure,technical,Cloud
-S036,Google Cloud Platform,technical,Cloud
-S037,Terraform,technical,DevOps
-S038,Linux,technical,Systems
-S039,Git,technical,Version Control
-S040,REST APIs,technical,Backend
-S041,FastAPI,technical,Backend
-S042,Flask,technical,Backend
-S043,Django,technical,Backend
-S044,Node.js,technical,Backend
-S045,Express.js,technical,Backend
-S046,React,technical,Frontend
-S047,Angular,technical,Frontend
-S048,Vue.js,technical,Frontend
-S049,HTML,technical,Frontend
-S050,CSS,technical,Frontend
-S051,Tailwind CSS,technical,Frontend
-S052,GraphQL,technical,Backend
-S053,gRPC,technical,Backend
-S054,Microservices,technical,Architecture
-S055,System Design,technical,Architecture
-S056,Object-Oriented Programming,technical,Programming Concepts
-S057,Functional Programming,technical,Programming Concepts
-S058,Data Structures,technical,Programming Concepts
-S059,Algorithms,technical,Programming Concepts
-S060,Unit Testing,technical,Testing
-S061,Integration Testing,technical,Testing
-S062,Test-Driven Development,technical,Testing
-S063,Agile,technical,Methodology
-S064,Scrum,technical,Methodology
-S065,Kanban,technical,Methodology
-S066,MLflow,technical,AI / ML
-S067,MLOps,technical,AI / ML
-S068,LLM,technical,AI / ML
-S069,Prompt Engineering,technical,AI / ML
-S070,RAG,technical,AI / ML
-S071,Vector Databases,technical,AI / ML
-S072,Hugging Face,technical,AI / ML
-S073,BERT,technical,AI / ML
-S074,Transformers,technical,AI / ML
-S075,Power BI,technical,Data
-S076,Tableau,technical,Data
-S077,Excel,desk_admin,Office Tools
-S078,Microsoft Office,desk_admin,Office Tools
-S079,Google Workspace,desk_admin,Office Tools
-S080,SAP,desk_admin,ERP
-S081,Salesforce,desk_admin,CRM
-S082,Project Management,desk_admin,Management
-S083,Stakeholder Management,desk_admin,Management
-S084,Business Analysis,desk_admin,Management
-S085,Financial Analysis,desk_admin,Finance
-S086,Accounting,desk_admin,Finance
-S087,Budgeting,desk_admin,Finance
-S088,Human Resources,desk_admin,HR
-S089,Recruitment,desk_admin,HR
-S090,Compliance,desk_admin,Legal
-S091,Technical Writing,desk_admin,Communication
-S092,Presentation Skills,desk_admin,Communication
-S093,Customer Service,desk_admin,Communication
-S094,Supply Chain Management,operational,Logistics
-S095,Inventory Management,operational,Logistics
-S096,Quality Control,operational,Manufacturing
-S097,Lean Manufacturing,operational,Manufacturing
-S098,Six Sigma,operational,Manufacturing
-S099,Safety Compliance,operational,Health & Safety
-S100,OSHA Regulations,operational,Health & Safety
-S101,Forklift Operation,operational,Equipment
-S102,CNC Machining,operational,Equipment
-S103,Welding,operational,Trades
-S104,Electrical Wiring,operational,Trades
-S105,Plumbing,operational,Trades
-S106,HVAC,operational,Trades
-S107,CAD Design,operational,Engineering
-S108,AutoCAD,operational,Engineering
-S109,SolidWorks,operational,Engineering
-S110,Preventive Maintenance,operational,Maintenance
-S111,Troubleshooting,operational,Maintenance
-S112,Warehouse Management,operational,Logistics
-S113,Route Planning,operational,Logistics
-S114,Fleet Management,operational,Logistics
-S115,Food Safety,operational,Health & Safety
-S116,GMP Compliance,operational,Health & Safety
-S117,Cybersecurity,technical,Security
-S118,Network Security,technical,Security
-S119,Penetration Testing,technical,Security
-S120,Identity Management,technical,Security
-S121,Blockchain,technical,Emerging Tech
-S122,IoT,technical,Emerging Tech
-S123,Embedded Systems,technical,Hardware
-S124,FPGA,technical,Hardware
-S125,MATLAB,technical,Engineering
+skill_id,skill_name,domain,category,onet_element_id,importance_score
+ONET-0001,Reading Comprehension,technical,Cognitive Skills,2.A.1.a,4.12
+ONET-0002,Active Listening,technical,Cognitive Skills,2.A.1.b,4.0
+ONET-0003,Writing,technical,Cognitive Skills,2.A.1.c,3.88
+ONET-0004,Speaking,technical,Cognitive Skills,2.A.1.d,4.0
+ONET-0005,Mathematics,technical,Cognitive Skills,2.A.1.e,3.25
+ONET-0006,Critical Thinking,technical,Cognitive Skills,2.A.2.a,4.12
+ONET-0007,Active Learning,technical,Cognitive Skills,2.A.2.b,3.88
+ONET-0008,Complex Problem Solving,technical,Cognitive Skills,2.B.1.a,4.0
+ONET-0009,Judgment and Decision Making,technical,Cognitive Skills,2.B.5.a,3.75
+ONET-0010,Time Management,desk_admin,Management,2.B.3.b,3.5
+ONET-0011,Coordination,operational,Management,2.B.1.b,3.38
+ONET-0012,Computers and Electronics,technical,Knowledge Area,2.C.3.a,4.5
+ONET-0013,Engineering and Technology,technical,Knowledge Area,2.C.3.b,4.2
+ONET-0014,Customer and Personal Service,desk_admin,Knowledge Area,2.C.1.a,3.9
+ONET-0015,Administration and Management,desk_admin,Knowledge Area,2.C.4.a,4.1
+ONET-0016,Economics and Accounting,desk_admin,Knowledge Area,2.C.4.b,3.4
+ONET-0017,Production and Processing,operational,Knowledge Area,2.C.5.a,3.6
+ONET-0018,Mechanical,operational,Knowledge Area,2.C.3.e,3.5
+ONET-0019,English Language,desk_admin,Knowledge Area,2.C.1.c,4.3
+ONET-0020,Python,technical,Programming Languages,,4.8
+ONET-0021,Java,technical,Programming Languages,,4.5
+ONET-0022,SQL,technical,Databases,,4.6
+ONET-0023,Docker,technical,DevOps,,4.2
+ONET-0024,Kubernetes,technical,DevOps,,4.0
+ONET-0025,AWS,technical,Cloud,,4.4
+ONET-0026,Git,technical,Version Control,,4.3
+ONET-0027,React,technical,Frontend,,4.1
+ONET-0028,Machine Learning,technical,AI / ML,,4.7
+ONET-0029,Deep Learning,technical,AI / ML,,4.5
+ONET-0030,NLP,technical,AI / ML,,4.4
+ONET-0031,FastAPI,technical,Backend,,4.0
+ONET-0032,Pandas,technical,Data,,4.3
+ONET-0033,Excel,desk_admin,Office Tools,,3.9
+ONET-0034,Tableau,technical,Data,,3.8
+ONET-0035,Power BI,technical,Data,,3.8
+ONET-0036,Project Management,desk_admin,Management,,4.2
+ONET-0037,Agile,technical,Methodology,,4.0
+ONET-0038,Scrum,technical,Methodology,,3.9
+ONET-0039,Supply Chain Management,operational,Logistics,,4.1
+ONET-0040,Inventory Management,operational,Logistics,,3.8

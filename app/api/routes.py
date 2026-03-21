@@ -2,13 +2,15 @@
 API Routes — document parsing, gap analysis, and learning path endpoints.
 """
 
+from collections import Counter
+
 from fastapi import APIRouter, UploadFile, File, HTTPException
 
 from app.parser.resume_parser import parse_resume_file
 from app.parser.jd_parser import parse_jd_file
 from app.normaliser.skill_normaliser import normalise_many
 from app.gap_engine.gap_detector import run_gap_analysis
-from app.path_planner.path_planner import run_path_planner
+from app.path_planner.path_planner import run_path_planner, load_catalog
 from app.llm_layer.reasoning_trace import generate_all_traces
 
 router = APIRouter()
@@ -18,6 +20,29 @@ router = APIRouter()
 def ping():
     """Simple ping endpoint to verify API routing."""
     return {"message": "pong"}
+
+
+@router.get("/catalog-summary")
+def catalog_summary():
+    """Expose a compact summary of the current training catalog for the UI."""
+    catalog = load_catalog()
+
+    domain_counts = Counter(module.domain for module in catalog)
+    level_counts = Counter(module.level for module in catalog)
+    total_hours = sum(module.duration_hours for module in catalog)
+
+    return {
+        "total_modules": len(catalog),
+        "total_hours": total_hours,
+        "domains": [
+            {"domain": domain, "modules": count}
+            for domain, count in sorted(domain_counts.items())
+        ],
+        "levels": [
+            {"level": level, "modules": count}
+            for level, count in sorted(level_counts.items())
+        ],
+    }
 
 
 @router.post("/parse")
@@ -128,4 +153,3 @@ async def learning_path(
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")
-

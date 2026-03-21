@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface-muted text-gray-800 font-sans;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .card {
+    @apply bg-white rounded-2xl shadow-glass border border-gray-100/60 p-6;
+  }
+  .card-sm {
+    @apply bg-white rounded-xl shadow-glass border border-gray-100/60 p-4;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wide;
+  }
+  .badge-green {
+    @apply badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200;
+  }
+  .badge-red {
+    @apply badge bg-red-50 text-red-700 ring-1 ring-red-200;
+  }
+  .badge-orange {
+    @apply badge bg-amber-50 text-amber-700 ring-1 ring-amber-200;
+  }
+  .badge-blue {
+    @apply badge bg-blue-50 text-blue-700 ring-1 ring-blue-200;
+  }
+  .badge-purple {
+    @apply badge bg-violet-50 text-violet-700 ring-1 ring-violet-200;
+  }
+  .badge-gray {
+    @apply badge bg-gray-100 text-gray-600 ring-1 ring-gray-200;
+  }
+
+  /* Terminal log styling */
+  .terminal {
+    @apply bg-[#0d1117] rounded-xl p-4 font-mono text-sm overflow-auto;
+    color: #c9d1d9;
+  }
+  .terminal-line {
+    @apply block leading-6;
+  }
+  .terminal .timestamp {
+    color: #7ee787;
+  }
+  .terminal .label {
+    color: #58a6ff;
+  }
+  .terminal .error {
+    color: #f85149;
+  }
+  .terminal .warn {
+    color: #d29922;
+  }
+
+  /* Drag-drop zone */
+  .drop-zone {
+    @apply border-2 border-dashed border-gray-300 rounded-xl p-8 text-center
+           transition-all duration-200 cursor-pointer
+           hover:border-brand-400 hover:bg-brand-50/30;
+  }
+  .drop-zone.active {
+    @apply border-brand-500 bg-brand-50/50 scale-[1.01];
+  }
+  .drop-zone.has-file {
+    @apply border-emerald-400 bg-emerald-50/30;
+  }
+
+  /* Severity indicators */
+  .severity-critical {
+    @apply text-severity-critical font-semibold;
+  }
+  .severity-moderate {
+    @apply text-severity-moderate font-semibold;
+  }
+  .severity-low {
+    @apply text-severity-low font-semibold;
+  }
+
+  /* Primary action button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-gradient-to-r from-brand-600 to-brand-700
+           text-white font-semibold text-sm
+           shadow-lg shadow-brand-500/25
+           hover:shadow-xl hover:shadow-brand-500/30
+           hover:from-brand-500 hover:to-brand-600
+           active:scale-[0.98]
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-white text-gray-700 font-medium text-sm
+           border border-gray-200
+           shadow-sm
+           hover:bg-gray-50 hover:border-gray-300
+           active:scale-[0.98]
+           transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-600 to-accent-purple;
+  }
+
+  .animate-stagger > * {
+    animation: slideUp 0.5s ease-out forwards;
+    opacity: 0;
+  }
+  .animate-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .animate-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+  .animate-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+  .animate-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+  .animate-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+  .animate-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+  .animate-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+  .animate-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+}

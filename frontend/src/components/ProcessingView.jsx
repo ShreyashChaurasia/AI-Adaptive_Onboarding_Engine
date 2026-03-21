@@ -9,6 +9,7 @@ import {
   Zap,
   Settings2,
 } from 'lucide-react';
+import { getApiConnectionHint } from '../api';
 
 const PIPELINE_STEPS = [
   {
@@ -242,7 +243,7 @@ export default function ProcessingView({ onComplete, apiData, error }) {
                 <p className="font-semibold text-red-900 text-sm">Processing Error</p>
                 <p className="text-xs text-red-700 mt-1">{error}</p>
                 <p className="text-xs text-red-500 mt-2">
-                  Please check that the backend server is running at localhost:8000 and try again.
+                  {getApiConnectionHint()}
                 </p>
               </div>
             </motion.div>

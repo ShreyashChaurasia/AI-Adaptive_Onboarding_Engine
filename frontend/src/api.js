@@ -4,7 +4,45 @@
  * All endpoints accept multipart form data with resume + JD files.
  */
 
-const API_BASE = '/api';
+const DEFAULT_API_BASE = '/api';
+
+function normaliseBaseUrl(baseUrl) {
+  const trimmed = (baseUrl || '').trim();
+  if (!trimmed) return DEFAULT_API_BASE;
+  return trimmed.endsWith('/') ? trimmed.slice(0, -1) : trimmed;
+}
+
+export const API_BASE = normaliseBaseUrl(import.meta.env.VITE_API_BASE_URL);
+
+export function buildApiUrl(path) {
+  const normalisedPath = path.startsWith('/') ? path : `/${path}`;
+  return `${API_BASE}${normalisedPath}`;
+}
+
+export function getApiConnectionHint() {
+  if (API_BASE.startsWith('http://') || API_BASE.startsWith('https://')) {
+    return `Make sure the backend is reachable at ${API_BASE}.`;
+  }
+
+  return 'Make sure the frontend dev server is running with the /api proxy and the backend is available behind it.';
+}
+
+async function request(endpoint, options) {
+  let res;
+
+  try {
+    res = await fetch(buildApiUrl(endpoint), options);
+  } catch (err) {
+    throw new Error(`Could not reach the API. ${getApiConnectionHint()}`);
+  }
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || 'API request failed');
+  }
+
+  return res.json();
+}
 
 /**
  * Parse resume and JD to extract structured profiles.
@@ -14,17 +52,10 @@ export async function parseDocuments(resumeFile, jdFile) {
   form.append('resume', resumeFile);
   form.append('jd', jdFile);
 
-  const res = await fetch(`${API_BASE}/parse`, {
+  return request('/parse', {
     method: 'POST',
     body: form,
   });
-
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: res.statusText }));
-    throw new Error(err.detail || 'Failed to parse documents');
-  }
-
-  return res.json();
 }
 
 /**
@@ -35,17 +66,10 @@ export async function runGapAnalysis(resumeFile, jdFile) {
   form.append('resume', resumeFile);
   form.append('jd', jdFile);
 
-  const res = await fetch(`${API_BASE}/gap-analysis`, {
+  return request('/gap-analysis', {
     method: 'POST',
     body: form,
   });
-
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: res.statusText }));
-    throw new Error(err.detail || 'Gap analysis failed');
-  }
-
-  return res.json();
 }
 
 /**
@@ -57,15 +81,8 @@ export async function analyzeLearningPath(resumeFile, jdFile) {
   form.append('resume', resumeFile);
   form.append('jd', jdFile);
 
-  const res = await fetch(`${API_BASE}/learning-path`, {
+  return request('/learning-path', {
     method: 'POST',
     body: form,
   });
-
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: res.statusText }));
-    throw new Error(err.detail || 'Learning path analysis failed');
-  }
-
-  return res.json();
 }

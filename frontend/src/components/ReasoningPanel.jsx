@@ -4,11 +4,22 @@ import {
   ArrowLeft,
   CheckCircle2,
   XCircle,
-  Star,
   BookOpen,
   Cpu,
   AlertCircle,
 } from 'lucide-react';
+
+function normalisePrerequisites(skills = []) {
+  return skills.filter((skill) => {
+    if (typeof skill !== 'string') return false;
+
+    const value = skill.trim();
+    if (!value) return false;
+
+    const lowered = value.toLowerCase();
+    return !['none', 'null', 'n/a', 'na'].includes(lowered);
+  });
+}
 
 export default function ReasoningPanel({ trace, data, onBack }) {
   if (!trace) {
@@ -30,9 +41,8 @@ export default function ReasoningPanel({ trace, data, onBack }) {
     trace.gap_score >= 0.7 ? 'text-severity-critical' : trace.gap_score >= 0.4 ? 'text-severity-moderate' : 'text-severity-low';
   const barColor =
     trace.gap_score >= 0.7 ? 'bg-severity-critical' : trace.gap_score >= 0.4 ? 'bg-severity-moderate' : 'bg-severity-low';
-
-  const confidence = data?.grounding_validated ? 92.4 : 78.6;
-  const confStars = Math.round(confidence / 20);
+  const prerequisitesSatisfied = normalisePrerequisites(trace.prerequisites_satisfied);
+  const prerequisitesMissing = normalisePrerequisites(trace.prerequisites_missing);
 
   return (
     <div className="max-w-6xl mx-auto animate-fade-in">
@@ -90,25 +100,6 @@ export default function ReasoningPanel({ trace, data, onBack }) {
             </div>
           </div>
 
-          {/* AI Confidence */}
-          <div className="card">
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-              AI Confidence
-            </p>
-            <div className="flex items-center gap-2 mb-2">
-              {[1, 2, 3, 4, 5].map((s) => (
-                <Star
-                  key={s}
-                  size={18}
-                  className={s <= confStars ? 'text-amber-400 fill-amber-400' : 'text-gray-200'}
-                />
-              ))}
-            </div>
-            <p className="text-sm text-gray-700 font-semibold">
-              {confidence}% <span className="text-gray-400 font-normal">Reliable</span>
-            </p>
-          </div>
-
           {/* Catalog Source */}
           <div className="card-sm">
             <div className="flex items-center gap-2 mb-2">
@@ -153,8 +144,8 @@ export default function ReasoningPanel({ trace, data, onBack }) {
                   Prerequisite Check
                 </h4>
                 <div className="space-y-2">
-                  {trace.prerequisites_satisfied.length > 0 &&
-                    trace.prerequisites_satisfied.map((skill) => (
+                  {prerequisitesSatisfied.length > 0 &&
+                    prerequisitesSatisfied.map((skill) => (
                       <motion.div
                         key={skill}
                         initial={{ opacity: 0, x: -10 }}
@@ -171,8 +162,8 @@ export default function ReasoningPanel({ trace, data, onBack }) {
                       </motion.div>
                     ))}
 
-                  {trace.prerequisites_missing.length > 0 &&
-                    trace.prerequisites_missing.map((skill) => (
+                  {prerequisitesMissing.length > 0 &&
+                    prerequisitesMissing.map((skill) => (
                       <motion.div
                         key={skill}
                         initial={{ opacity: 0, x: -10 }}
@@ -189,8 +180,8 @@ export default function ReasoningPanel({ trace, data, onBack }) {
                       </motion.div>
                     ))}
 
-                  {trace.prerequisites_satisfied.length === 0 &&
-                    trace.prerequisites_missing.length === 0 && (
+                  {prerequisitesSatisfied.length === 0 &&
+                    prerequisitesMissing.length === 0 && (
                       <p className="text-sm text-gray-400 p-3">
                         No prerequisite dependencies for this module.
                       </p>

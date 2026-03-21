@@ -141,7 +141,7 @@ export default function ProcessingView({
     appendLog('API', 'Analysis completed successfully and results were received.', 'success');
     appendLog(
       'RESULT',
-      `${apiData?.steps?.length || 0} modules prepared with ${apiData?.reasoning_traces?.length || 0} reasoning views.`,
+      `${apiData?.steps?.length || 0} pathway steps, ${apiData?.total_gaps || 0} gaps, ${apiData?.coverage_pct || 0}% required coverage.`,
       'success'
     );
 

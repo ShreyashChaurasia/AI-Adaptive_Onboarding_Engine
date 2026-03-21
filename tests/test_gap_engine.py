@@ -62,6 +62,26 @@ class TestDetectGaps:
         assert required_gaps[0].skill == "Docker"
         assert preferred_gaps[0].skill == "Kubernetes"
 
+    def test_gap_tracks_closest_candidate_skill(self):
+        """Gap rows should expose the nearest candidate signal for the UI."""
+        result = detect_gaps(
+            candidate_skills=["Python", "SQL"],
+            required_skills=["Docker"],
+        )
+        assert len(result["gaps"]) == 1
+        assert result["gaps"][0].closest_candidate_skill in {"Python", "SQL"}
+
+    def test_match_tracks_requirement_type(self):
+        """Matched skills should retain required vs preferred metadata."""
+        result = detect_gaps(
+            candidate_skills=["Docker", "Kubernetes"],
+            required_skills=["Docker"],
+            preferred_skills=["Kubernetes"],
+        )
+        by_role_skill = {match.role_skill: match for match in result["matches"]}
+        assert by_role_skill["Docker"].is_required is True
+        assert by_role_skill["Kubernetes"].is_required is False
+
     def test_semantic_matching(self):
         """Semantically similar skills should match (e.g., 'ML' ≈ 'Machine Learning')."""
         result = detect_gaps(

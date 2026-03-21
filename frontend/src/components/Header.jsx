@@ -1,4 +1,5 @@
 import React from 'react';
+import { getDomainMeta } from '../analysisModel';
 
 const VIEW_TITLES = {
   upload: 'Start Analysis',
@@ -8,7 +9,9 @@ const VIEW_TITLES = {
   reasoning: 'Module Insight',
 };
 
-export default function Header({ candidateName, roleTitle, currentView }) {
+export default function Header({ candidateName, roleTitle, domain, currentView }) {
+  const domainMeta = getDomainMeta(domain);
+
   return (
     <header className="min-h-16 bg-white border-b border-gray-100 flex items-center justify-between gap-4 px-6 py-3 lg:px-8 shrink-0">
       <div>
@@ -34,6 +37,11 @@ export default function Header({ candidateName, roleTitle, currentView }) {
                 {roleTitle}
               </span>
             </>
+          )}
+          {domain && (
+            <span className={domainMeta.badgeClass}>
+              {domainMeta.label}
+            </span>
           )}
         </div>
       )}

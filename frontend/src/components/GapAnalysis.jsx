@@ -1,25 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  BarChart3,
   ArrowRight,
+  BarChart3,
   CheckCircle2,
-  AlertTriangle,
-  XCircle,
+  ShieldCheck,
   Sparkles,
-  Star,
+  Target,
 } from 'lucide-react';
+import {
+  buildComparisonRows,
+  getDomainMeta,
+  getSeverityMeta,
+} from '../analysisModel';
 
-function severityLabel(gapScore) {
-  if (gapScore >= 0.7) return { text: 'Critical', cls: 'severity-critical', badge: 'badge-red' };
-  if (gapScore >= 0.4) return { text: 'Moderate', cls: 'severity-moderate', badge: 'badge-orange' };
-  return { text: 'Low Gap', cls: 'severity-low', badge: 'badge-green' };
-}
+function statusBadge(row) {
+  if (row.status === 'covered') {
+    return <span className="badge-green">Covered</span>;
+  }
 
-function matchIcon(similarity) {
-  if (similarity >= 0.75) return <CheckCircle2 size={14} className="text-emerald-500" />;
-  if (similarity >= 0.5) return <AlertTriangle size={14} className="text-amber-500" />;
-  return <XCircle size={14} className="text-red-500" />;
+  const severity = getSeverityMeta(row.gapScore);
+  return <span className={severity.badgeClass}>{severity.label} Gap</span>;
 }
 
 export default function GapAnalysis({ data, onViewPathway }) {
@@ -29,8 +30,11 @@ export default function GapAnalysis({ data, onViewPathway }) {
     candidate_name = 'Unknown',
     role_title = '',
     domain = 'technical',
-    steps = [],
-    reasoning_traces = [],
+    matched_skills = [],
+    gaps = [],
+    coverage_pct = 0,
+    total_required = 0,
+    total_gaps = 0,
     total_modules = 0,
     total_hours = 0,
     direct_gap_skills = [],
@@ -38,112 +42,101 @@ export default function GapAnalysis({ data, onViewPathway }) {
     grounding_validated = false,
   } = data;
 
-  // Build a simple gap list from reasoning traces
-  const gaps = reasoning_traces.filter((t) => t.is_direct_gap);
-  const prereqs = reasoning_traces.filter((t) => !t.is_direct_gap);
-
-  // Coverage percentage (inverse of gap ratio)
-  const totalSkillsRequired = gaps.length + (steps.length - gaps.length);
-  const matchedCount = Math.max(totalSkillsRequired - gaps.length, 0);
-  const coveragePct = totalSkillsRequired > 0
-    ? ((matchedCount / totalSkillsRequired) * 100).toFixed(1)
-    : 100;
+  const domainMeta = getDomainMeta(domain);
+  const comparisonRows = buildComparisonRows(data);
+  const requiredGaps = gaps.filter((gap) => gap.is_required);
+  const preferredGaps = gaps.filter((gap) => !gap.is_required);
+  const topGap = gaps[0];
 
   return (
     <div className="max-w-7xl mx-auto animate-fade-in">
-      {/* ---- Page Header ---- */}
-      <div className="flex items-start justify-between mb-8">
+      <div className="flex items-start justify-between mb-8 gap-6">
         <div>
+          <div className="flex items-center gap-2 mb-3">
+            <span className={domainMeta.badgeClass}>{domainMeta.label}</span>
+            <span className="badge-gray">{comparisonRows.length} role skills evaluated</span>
+          </div>
           <h2 className="text-3xl font-bold text-gray-900 mb-2">Gap Analysis View</h2>
-          <p className="text-gray-500 text-sm max-w-xl">
-            A curated comparison of candidate proficiency against structural role
-            requirements, identified through neural cross-referencing.
+          <p className="text-gray-500 text-sm max-w-2xl">
+            Real gap-analysis results for {candidate_name} against the {role_title} role. This
+            view now uses the ranked gaps and semantic matches returned by the backend, aligned
+            with the current dataset and catalog.
           </p>
         </div>
 
-        {/* Aggregate Fit Score */}
-        <div className="text-right shrink-0 ml-6">
-          <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Aggregate Fit Score</p>
-          <p className="text-4xl font-extrabold text-gradient">{coveragePct}%</p>
+        <div className="text-right shrink-0">
+          <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Required Coverage</p>
+          <p className="text-4xl font-extrabold text-gradient">{coverage_pct}%</p>
+          <p className="text-xs text-gray-500 mt-1">{total_required} required skills assessed</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
-        {/* ---- Comparison Table (3 cols) ---- */}
         <div className="xl:col-span-3 card !p-0 overflow-hidden">
-          {/* Table header */}
-          <div className="grid grid-cols-4 gap-4 px-6 py-3 bg-surface-subtle border-b border-gray-100">
+          <div className="grid grid-cols-[1.2fr_1.3fr_0.8fr_0.9fr] gap-4 px-6 py-3 bg-surface-subtle border-b border-gray-100">
             <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Core Competency
+              Role Skill
             </span>
             <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Candidate Skill
+              Candidate Signal
             </span>
             <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Role Requirement
+              Requirement
             </span>
             <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">
-              Severity
+              Status
             </span>
           </div>
 
-          {/* Table rows */}
           <div className="divide-y divide-gray-50">
-            {reasoning_traces.length > 0 ? (
-              reasoning_traces.map((trace, idx) => {
-                const sev = severityLabel(trace.gap_score);
-                const domainLabel = domain.toUpperCase().replace('_', ' ');
+            {comparisonRows.length > 0 ? (
+              comparisonRows.map((row, idx) => {
+                const severity = row.status === 'gap' ? getSeverityMeta(row.gapScore) : null;
 
                 return (
                   <motion.div
-                    key={trace.module_id}
+                    key={row.key}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.05 }}
-                    className="grid grid-cols-4 gap-4 px-6 py-4 hover:bg-surface-muted transition-colors"
+                    transition={{ delay: idx * 0.04 }}
+                    className="grid grid-cols-[1.2fr_1.3fr_0.8fr_0.9fr] gap-4 px-6 py-4 hover:bg-surface-muted transition-colors"
                   >
-                    {/* Competency */}
                     <div>
-                      <p className="font-semibold text-gray-900 text-sm">
-                        {trace.gap_identified}
-                      </p>
-                      <span className={`inline-block mt-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                        domain === 'technical' ? 'bg-blue-100 text-blue-700' :
-                        domain === 'operational' ? 'bg-orange-100 text-orange-700' :
-                        'bg-gray-100 text-gray-600'
-                      }`}>
-                        {domainLabel}
-                      </span>
-                    </div>
-
-                    {/* Candidate skill */}
-                    <div className="flex items-center gap-2">
-                      {trace.prerequisites_satisfied.length > 0 ? (
-                        <>
-                          {matchIcon(1 - trace.gap_score)}
-                          <span className={`text-sm ${trace.gap_score >= 0.7 ? 'text-red-600 font-medium' : 'text-gray-700'}`}>
-                            {trace.prerequisites_satisfied.slice(0, 2).join(', ') || 'None'}
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <XCircle size={14} className="text-red-400" />
-                          <span className="text-sm text-red-500">Not found</span>
-                        </>
+                      <p className="font-semibold text-gray-900 text-sm">{row.roleSkill}</p>
+                      {row.status === 'gap' && (
+                        <p className="text-[11px] text-gray-400 mt-1">
+                          Priority {(row.priorityScore || 0).toFixed(3)}
+                        </p>
                       )}
                     </div>
 
-                    {/* Role requirement */}
-                    <p className="text-sm text-gray-700">
-                      {trace.module_title}
-                    </p>
+                    <div className="text-sm text-gray-700">
+                      {row.status === 'covered' ? (
+                        <div className="flex items-center gap-2">
+                          <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
+                          <span>{row.candidateSignal}</span>
+                        </div>
+                      ) : (
+                        <div>
+                          <p className="text-gray-700">{row.candidateSignal}</p>
+                          <p className="text-[11px] text-gray-400 mt-1">
+                            Gap score {Math.round((row.gapScore || 0) * 100)}%
+                          </p>
+                        </div>
+                      )}
+                    </div>
 
-                    {/* Severity */}
+                    <div className="flex items-center">
+                      <span className={row.requirement === 'Required' ? 'badge-red' : 'badge-blue'}>
+                        {row.requirement}
+                      </span>
+                    </div>
+
                     <div className="text-right">
-                      <span className={`${sev.cls} text-sm`}>{sev.text}</span>
-                      {trace.gap_score >= 0.4 && (
-                        <p className="text-[10px] text-gray-400 mt-0.5">
-                          Score: {(trace.gap_score * 100).toFixed(0)}%
+                      {statusBadge(row)}
+                      {severity && (
+                        <p className={`text-[11px] mt-1 ${severity.toneClass}`}>
+                          Action needed
                         </p>
                       )}
                     </div>
@@ -159,65 +152,94 @@ export default function GapAnalysis({ data, onViewPathway }) {
           </div>
         </div>
 
-        {/* ---- AI Inference Sidebar (1 col) ---- */}
         <div className="space-y-5">
           <div className="card">
             <h4 className="font-semibold text-gray-900 text-sm flex items-center gap-2 mb-4">
               <Sparkles size={16} className="text-accent-purple" />
-              AI Inference
+              Summary
             </h4>
-            <p className="text-sm text-gray-600 leading-relaxed italic">
-              &ldquo;{candidate_name} shows competencies across {matchedCount} matched skill areas
-              but requires targeted development in {gaps.length} critical competencies
-              for the {role_title} role. The adaptive pathway covers {total_hours} hours
-              of structured learning.&rdquo;
+            <p className="text-sm text-gray-600 leading-relaxed">
+              {candidate_name} currently covers {matched_skills.length} role-aligned skills. The
+              backend identified {requiredGaps.length} required gaps and {preferredGaps.length}{' '}
+              preferred gaps, then expanded the pathway with {skills_added_as_prereqs.length}{' '}
+              prerequisite steps from the updated catalog.
             </p>
-            <div className="mt-5 pt-4 border-t border-gray-100">
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-500 font-semibold uppercase tracking-wider">
-                  Confidence Level
-                </span>
-                <span className="text-sm font-bold text-brand-600">
-                  {grounding_validated ? '92%' : '78%'}
-                </span>
+            {topGap && (
+              <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-100">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-red-600 mb-1">
+                  Highest Priority Gap
+                </p>
+                <p className="text-sm font-semibold text-gray-900">{topGap.skill}</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  Priority {topGap.priority_score?.toFixed(3) || '0.000'} · closest signal{' '}
+                  {topGap.closest_candidate_skill || 'none'}
+                </p>
               </div>
-              <div className="flex gap-0.5 mt-2">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star
-                    key={s}
-                    size={14}
-                    className={s <= 4 ? 'text-amber-400 fill-amber-400' : 'text-gray-200'}
-                  />
-                ))}
-              </div>
-            </div>
+            )}
           </div>
 
-          {/* Summary stats */}
           <div className="card-sm">
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-500">Total Modules</span>
+                <span className="text-gray-500">Matched Skills</span>
+                <span className="font-semibold text-emerald-600">{matched_skills.length}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-500">Total Gaps</span>
+                <span className="font-semibold text-red-600">{total_gaps}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-500">Learning Modules</span>
                 <span className="font-semibold">{total_modules}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-500">Training Hours</span>
                 <span className="font-semibold">{total_hours}h</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-gray-500">Direct Gaps</span>
-                <span className="font-semibold text-red-600">{direct_gap_skills.length}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-500">Prerequisites</span>
-                <span className="font-semibold text-amber-600">{skills_added_as_prereqs.length}</span>
-              </div>
             </div>
           </div>
+
+          <div className="card-sm">
+            <div className="flex items-center gap-2 mb-3">
+              <ShieldCheck size={16} className="text-brand-600" />
+              <p className="font-semibold text-sm text-gray-900">Pathway Integrity</p>
+            </div>
+            <div className="space-y-2 text-sm text-gray-600">
+              <p className="flex items-center justify-between">
+                <span>Grounding validation</span>
+                <span className={grounding_validated ? 'badge-green' : 'badge-orange'}>
+                  {grounding_validated ? 'Validated' : 'Fallback Used'}
+                </span>
+              </p>
+              <p className="flex items-center justify-between">
+                <span>Direct gap steps</span>
+                <span className="font-semibold text-gray-900">{direct_gap_skills.length}</span>
+              </p>
+              <p className="flex items-center justify-between">
+                <span>Prerequisite steps</span>
+                <span className="font-semibold text-gray-900">{skills_added_as_prereqs.length}</span>
+              </p>
+            </div>
+          </div>
+
+          {direct_gap_skills.length > 0 && (
+            <div className="card-sm">
+              <div className="flex items-center gap-2 mb-3">
+                <Target size={16} className="text-red-500" />
+                <p className="font-semibold text-sm text-gray-900">Direct Gaps in Path</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {direct_gap_skills.map((skill) => (
+                  <span key={skill} className="badge-red">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* ---- CTA ---- */}
       <div className="mt-8 flex justify-end">
         <motion.button
           onClick={onViewPathway}

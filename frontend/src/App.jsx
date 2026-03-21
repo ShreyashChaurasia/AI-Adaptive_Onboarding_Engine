@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import UploadPanel from './components/UploadPanel';
@@ -6,7 +6,7 @@ import ProcessingView from './components/ProcessingView';
 import GapAnalysis from './components/GapAnalysis';
 import PathwayTimeline from './components/PathwayTimeline';
 import ReasoningPanel from './components/ReasoningPanel';
-import { analyzeLearningPath } from './api';
+import { analyzeLearningPath, fetchCatalogSummary } from './api';
 
 /**
  * Application views — matches the 5 sidebar navigation items.
@@ -26,10 +26,33 @@ export default function App() {
   const [error, setError] = useState(null);
   const [analysisStatus, setAnalysisStatus] = useState('idle');
   const [selectedModule, setSelectedModule] = useState(null);
+  const [catalogSummary, setCatalogSummary] = useState(null);
+  const [catalogError, setCatalogError] = useState(null);
 
   // Files selected by user
   const [resumeFile, setResumeFile] = useState(null);
   const [jdFile, setJdFile] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetchCatalogSummary()
+      .then((summary) => {
+        if (!cancelled) {
+          setCatalogSummary(summary);
+          setCatalogError(null);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setCatalogError(err.message);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const markComplete = useCallback((view) => {
     setCompletedViews((prev) => (prev.includes(view) ? prev : [...prev, view]));
@@ -118,6 +141,8 @@ export default function App() {
             jdFile={jdFile}
             setResumeFile={setResumeFile}
             setJdFile={setJdFile}
+            catalogSummary={catalogSummary}
+            catalogError={catalogError}
           />
         );
 
@@ -176,6 +201,7 @@ export default function App() {
         <Header
           candidateName={apiData?.candidate_name}
           roleTitle={apiData?.role_title}
+          domain={apiData?.domain}
           currentView={currentView}
         />
 

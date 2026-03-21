@@ -9,7 +9,11 @@ import {
   ClipboardPaste,
   CheckCircle2,
   AlertCircle,
+  Database,
+  Layers3,
+  Clock3,
 } from 'lucide-react';
+import { getDomainMeta } from '../analysisModel';
 
 export default function UploadPanel({
   onStartAnalysis,
@@ -17,6 +21,8 @@ export default function UploadPanel({
   jdFile,
   setResumeFile,
   setJdFile,
+  catalogSummary,
+  catalogError,
 }) {
   const [jdText, setJdText] = useState('');
   const [dragActiveResume, setDragActiveResume] = useState(false);
@@ -68,6 +74,58 @@ export default function UploadPanel({
           Upload the candidate's resume and the target job description to begin
           AI-powered skill gap analysis and adaptive pathway generation.
         </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-8">
+        <div className="card-sm lg:col-span-2">
+          <div className="flex items-center gap-2 mb-2">
+            <Database size={16} className="text-brand-600" />
+            <p className="font-semibold text-sm text-gray-900">Live Catalog Snapshot</p>
+          </div>
+          {catalogSummary ? (
+            <>
+              <p className="text-sm text-gray-600">
+                The UI is synced to the current course dataset in this branch.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {catalogSummary.domains?.map((entry) => {
+                  const meta = getDomainMeta(entry.domain);
+                  return (
+                    <span key={entry.domain} className={meta.badgeClass}>
+                      {meta.label}: {entry.modules}
+                    </span>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <p className="text-sm text-gray-500">
+              {catalogError || 'Loading the latest catalog summary from the API...'}
+            </p>
+          )}
+        </div>
+
+        <div className="card-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <Layers3 size={16} className="text-accent-teal" />
+            <p className="font-semibold text-sm text-gray-900">Modules</p>
+          </div>
+          <p className="text-2xl font-extrabold text-gray-900">
+            {catalogSummary?.total_modules ?? '--'}
+          </p>
+          <p className="text-xs text-gray-500 mt-1">Available for pathway mapping</p>
+        </div>
+
+        <div className="card-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <Clock3 size={16} className="text-brand-600" />
+            <p className="font-semibold text-sm text-gray-900">Catalog Hours</p>
+          </div>
+          <p className="text-2xl font-extrabold text-gray-900">
+            {catalogSummary?.total_hours ? `${catalogSummary.total_hours}h` : '--'}
+          </p>
+          <p className="text-xs text-gray-500 mt-1">Across all current training tracks</p>
+        </div>
       </div>
 
       {/* ---- Upload Progress ---- */}

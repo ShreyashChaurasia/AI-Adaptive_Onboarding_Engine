@@ -9,6 +9,10 @@ from pydantic import BaseModel, Field
 class SkillGap(BaseModel):
     """A single identified skill gap."""
     skill: str = Field(..., description="The missing or weak skill name")
+    closest_candidate_skill: str = Field(
+        "",
+        description="Closest matching candidate skill, if any",
+    )
     max_similarity: float = Field(
         0.0, description="Highest cosine similarity to any candidate skill (0–1)"
     )
@@ -28,6 +32,9 @@ class SkillMatch(BaseModel):
     role_skill: str = Field(..., description="Skill from the role requirements")
     candidate_skill: str = Field(..., description="Matching candidate skill")
     similarity: float = Field(..., description="Cosine similarity score")
+    is_required: bool = Field(
+        True, description="True if this matched skill came from required skills"
+    )
 
 
 class GapAnalysisResult(BaseModel):

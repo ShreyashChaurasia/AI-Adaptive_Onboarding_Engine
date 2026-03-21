@@ -5,6 +5,7 @@ Pydantic schemas for the LLM reasoning and grounding layer.
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
+from app.gap_engine.schemas import SkillGap, SkillMatch
 from app.path_planner.schemas import PathStep
 
 
@@ -39,6 +40,11 @@ class GroundedPathway(BaseModel):
     candidate_name: str = Field("Unknown")
     role_title: str = Field("")
     domain: str = Field("technical")
+    matched_skills: List[SkillMatch] = Field(default_factory=list)
+    gaps: List[SkillGap] = Field(default_factory=list)
+    coverage_pct: float = Field(0.0)
+    total_required: int = Field(0)
+    total_gaps: int = Field(0)
     steps: List[PathStep] = Field(default_factory=list)
     reasoning_traces: List[ReasoningTrace] = Field(default_factory=list)
     total_modules: int = Field(0)

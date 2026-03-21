@@ -75,10 +75,12 @@ def detect_gaps(
                     role_skill=role_skill,
                     candidate_skill=candidate_skills[best_idx],
                     similarity=round(best_score, 3),
+                    is_required=is_required,
                 ))
             else:
                 gaps.append(SkillGap(
                     skill=role_skill,
+                    closest_candidate_skill=candidate_skills[best_idx],
                     max_similarity=round(best_score, 3),
                     gap_score=round(1.0 - best_score, 3),
                     is_required=is_required,

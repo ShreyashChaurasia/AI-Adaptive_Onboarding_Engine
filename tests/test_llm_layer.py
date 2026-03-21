@@ -329,3 +329,14 @@ class TestGenerateAllTraces:
         )
         assert result.grounding_validated is True
         assert result.validation_errors == []
+
+    def test_gap_summary_is_propagated(self, sample_path_result, sample_gap_result):
+        """Learning-path responses should carry real gap-analysis data for the UI."""
+        result = generate_all_traces(
+            sample_path_result, sample_gap_result,
+            use_llm=False,
+        )
+        assert result.coverage_pct == sample_gap_result.coverage_pct
+        assert result.total_required == sample_gap_result.total_required
+        assert result.total_gaps == sample_gap_result.total_gaps
+        assert result.gaps == sample_gap_result.gaps

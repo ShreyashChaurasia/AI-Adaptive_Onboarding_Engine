@@ -86,3 +86,12 @@ export async function analyzeLearningPath(resumeFile, jdFile) {
     body: form,
   });
 }
+
+/**
+ * Fetch the current training catalog summary so the UI reflects the latest dataset.
+ */
+export async function fetchCatalogSummary() {
+  return request('/catalog-summary', {
+    method: 'GET',
+  });
+}

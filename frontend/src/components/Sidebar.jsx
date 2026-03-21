@@ -24,21 +24,13 @@ export default function Sidebar({ currentView, completedViews, onNavigate, onRes
   return (
     <aside className="w-64 bg-sidebar flex flex-col h-full shrink-0">
       {/* ---- Brand ---- */}
-      <div className="p-6 pb-4">
+      <div className="p-6 pb-5">
         <div className="flex items-center gap-2.5 mb-1">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-purple flex items-center justify-center">
             <Sparkles size={16} className="text-white" />
           </div>
           <h1 className="text-white font-bold text-base tracking-tight">Onboarding Engine</h1>
         </div>
-      </div>
-
-      {/* ---- Project Info ---- */}
-      <div className="px-6 pb-5">
-        <p className="text-white font-semibold text-sm">Project Alpha</p>
-        <p className="text-brand-400 text-xs font-medium mt-0.5 uppercase tracking-wider">
-          {currentView === 'upload' ? 'Ready' : 'AI Processing Active'}
-        </p>
       </div>
 
       {/* ---- Navigation ---- */}

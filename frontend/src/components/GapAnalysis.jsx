@@ -54,9 +54,6 @@ export default function GapAnalysis({ data, onViewPathway }) {
       {/* ---- Page Header ---- */}
       <div className="flex items-start justify-between mb-8">
         <div>
-          <p className="text-xs font-semibold text-brand-600 uppercase tracking-widest mb-2">
-            Phase 5.2
-          </p>
           <h2 className="text-3xl font-bold text-gray-900 mb-2">Gap Analysis View</h2>
           <p className="text-gray-500 text-sm max-w-xl">
             A curated comparison of candidate proficiency against structural role

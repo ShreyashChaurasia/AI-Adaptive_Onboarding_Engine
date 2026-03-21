@@ -1,24 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
-  Copy,
   CheckCircle2,
   XCircle,
   Star,
   BookOpen,
   Cpu,
   AlertCircle,
-  FileCode,
-  Eye,
 } from 'lucide-react';
 
-const TABS = ['REASONING TRACE', 'VISUAL LOGIC'];
-
 export default function ReasoningPanel({ trace, data, onBack }) {
-  const [activeTab, setActiveTab] = useState(0);
-  const [copied, setCopied] = useState(false);
-
   if (!trace) {
     return (
       <div className="max-w-5xl mx-auto animate-fade-in text-center py-20 text-gray-400">
@@ -30,33 +22,6 @@ export default function ReasoningPanel({ trace, data, onBack }) {
       </div>
     );
   }
-
-  const traceJson = JSON.stringify(
-    {
-      module: trace.module_id,
-      analysis: {
-        why_required: {
-          context: trace.why_included,
-          severity: trace.gap_score,
-          impact: trace.is_direct_gap ? 'Core skill gap' : 'Prerequisite dependency',
-        },
-        prerequisites: {
-          satisfied: trace.prerequisites_satisfied,
-          missing: trace.prerequisites_missing,
-        },
-        catalog_source: trace.catalog_source,
-        estimated_hours: trace.estimated_hours,
-      },
-    },
-    null,
-    2
-  );
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(traceJson);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const severityPct = (trace.gap_score * 100).toFixed(0);
   const severityLabel =
@@ -81,9 +46,6 @@ export default function ReasoningPanel({ trace, data, onBack }) {
       </button>
 
       <div className="mb-8">
-        <p className="text-xs font-semibold text-accent-purple uppercase tracking-widest mb-2">
-          Phase 5.4
-        </p>
         <h2 className="text-3xl font-bold text-gray-900 mb-2">Reasoning Panel</h2>
         <p className="text-gray-500 text-sm max-w-xl">
           Deep-dive into the AI's decision-making logic for individual competency
@@ -163,140 +125,92 @@ export default function ReasoningPanel({ trace, data, onBack }) {
           </div>
         </div>
 
-        {/* ---- Right: Tabs (2 cols) ---- */}
+        {/* ---- Right: Visual reasoning (2 cols) ---- */}
         <div className="xl:col-span-2 card !p-0 overflow-hidden">
-          {/* Tab bar */}
-          <div className="flex border-b border-gray-100">
-            {TABS.map((tab, i) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(i)}
-                className={`flex items-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider
-                  transition-colors border-b-2 ${
-                    activeTab === i
-                      ? 'border-brand-600 text-brand-700 bg-brand-50/30'
-                      : 'border-transparent text-gray-400 hover:text-gray-600'
-                  }`}
-              >
-                {i === 0 ? <FileCode size={14} /> : <Eye size={14} />}
-                {tab}
-              </button>
-            ))}
+          <div className="px-6 py-4 border-b border-gray-100 bg-surface-subtle/60">
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              Visual Reasoning Summary
+            </p>
           </div>
 
           <div className="p-6">
-            {activeTab === 0 ? (
-              /* ---- JSON Trace tab ---- */
+            <div className="space-y-8">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                    Trace JSON Output
+                <h4 className="flex items-center gap-2 font-semibold text-gray-900 text-sm mb-3">
+                  <span className="w-2.5 h-2.5 bg-brand-500 rounded-full" />
+                  Why Required
+                </h4>
+                <div className="bg-surface-subtle rounded-xl p-4">
+                  <p className="text-sm text-gray-700 leading-relaxed">
+                    {trace.why_included || 'No reasoning explanation available for this module.'}
                   </p>
-                  <button
-                    onClick={handleCopy}
-                    className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-brand-600 transition-colors"
-                  >
-                    {copied ? (
-                      <>
-                        <CheckCircle2 size={12} className="text-emerald-500" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={12} />
-                        Copy
-                      </>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="flex items-center gap-2 font-semibold text-gray-900 text-sm mb-3">
+                  <span className="w-2.5 h-2.5 bg-accent-teal rounded-full" />
+                  Prerequisite Check
+                </h4>
+                <div className="space-y-2">
+                  {trace.prerequisites_satisfied.length > 0 &&
+                    trace.prerequisites_satisfied.map((skill) => (
+                      <motion.div
+                        key={skill}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="flex items-center justify-between p-3 bg-emerald-50/50 border border-emerald-100 rounded-xl"
+                      >
+                        <div className="flex items-center gap-3">
+                          <CheckCircle2 size={18} className="text-emerald-500" />
+                          <span className="text-sm font-medium text-gray-900">
+                            {skill}
+                          </span>
+                        </div>
+                        <span className="badge-green">Verified</span>
+                      </motion.div>
+                    ))}
+
+                  {trace.prerequisites_missing.length > 0 &&
+                    trace.prerequisites_missing.map((skill) => (
+                      <motion.div
+                        key={skill}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="flex items-center justify-between p-3 bg-red-50/50 border border-red-100 rounded-xl"
+                      >
+                        <div className="flex items-center gap-3">
+                          <XCircle size={18} className="text-red-500" />
+                          <span className="text-sm font-medium text-gray-900">
+                            {skill}
+                          </span>
+                        </div>
+                        <span className="badge-red">Missing</span>
+                      </motion.div>
+                    ))}
+
+                  {trace.prerequisites_satisfied.length === 0 &&
+                    trace.prerequisites_missing.length === 0 && (
+                      <p className="text-sm text-gray-400 p-3">
+                        No prerequisite dependencies for this module.
+                      </p>
                     )}
-                  </button>
-                </div>
-
-                <div className="terminal max-h-[420px] overflow-auto">
-                  <pre className="text-sm leading-relaxed whitespace-pre-wrap">{traceJson}</pre>
                 </div>
               </div>
-            ) : (
-              /* ---- Visual Logic tab ---- */
-              <div className="space-y-8">
-                {/* Why Required */}
-                <div>
-                  <h4 className="flex items-center gap-2 font-semibold text-gray-900 text-sm mb-3">
-                    <span className="w-2.5 h-2.5 bg-brand-500 rounded-full" />
-                    Why Required
-                  </h4>
-                  <div className="bg-surface-subtle rounded-xl p-4">
-                    <p className="text-sm text-gray-700 leading-relaxed">
-                      {trace.why_included || 'No reasoning explanation available for this module.'}
-                    </p>
-                  </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="card-sm bg-surface-subtle">
+                  <p className="text-xs text-gray-500 mb-1">Estimated Duration</p>
+                  <p className="text-lg font-bold text-gray-900">{trace.estimated_hours}h</p>
                 </div>
-
-                {/* Prerequisite Check */}
-                <div>
-                  <h4 className="flex items-center gap-2 font-semibold text-gray-900 text-sm mb-3">
-                    <span className="w-2.5 h-2.5 bg-accent-teal rounded-full" />
-                    Prerequisite Check
-                  </h4>
-                  <div className="space-y-2">
-                    {trace.prerequisites_satisfied.length > 0 &&
-                      trace.prerequisites_satisfied.map((skill) => (
-                        <motion.div
-                          key={skill}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          className="flex items-center justify-between p-3 bg-emerald-50/50 border border-emerald-100 rounded-xl"
-                        >
-                          <div className="flex items-center gap-3">
-                            <CheckCircle2 size={18} className="text-emerald-500" />
-                            <span className="text-sm font-medium text-gray-900">
-                              {skill}
-                            </span>
-                          </div>
-                          <span className="badge-green">Verified</span>
-                        </motion.div>
-                      ))}
-
-                    {trace.prerequisites_missing.length > 0 &&
-                      trace.prerequisites_missing.map((skill) => (
-                        <motion.div
-                          key={skill}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          className="flex items-center justify-between p-3 bg-red-50/50 border border-red-100 rounded-xl"
-                        >
-                          <div className="flex items-center gap-3">
-                            <XCircle size={18} className="text-red-500" />
-                            <span className="text-sm font-medium text-gray-900">
-                              {skill}
-                            </span>
-                          </div>
-                          <span className="badge-red">Missing</span>
-                        </motion.div>
-                      ))}
-
-                    {trace.prerequisites_satisfied.length === 0 &&
-                      trace.prerequisites_missing.length === 0 && (
-                        <p className="text-sm text-gray-400 p-3">
-                          No prerequisite dependencies for this module.
-                        </p>
-                      )}
-                  </div>
-                </div>
-
-                {/* Meta info */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="card-sm bg-surface-subtle">
-                    <p className="text-xs text-gray-500 mb-1">Estimated Duration</p>
-                    <p className="text-lg font-bold text-gray-900">{trace.estimated_hours}h</p>
-                  </div>
-                  <div className="card-sm bg-surface-subtle">
-                    <p className="text-xs text-gray-500 mb-1">Gap Type</p>
-                    <p className="text-lg font-bold text-gray-900">
-                      {trace.is_direct_gap ? 'Direct Gap' : 'Prerequisite'}
-                    </p>
-                  </div>
+                <div className="card-sm bg-surface-subtle">
+                  <p className="text-xs text-gray-500 mb-1">Gap Type</p>
+                  <p className="text-lg font-bold text-gray-900">
+                    {trace.is_direct_gap ? 'Direct Gap' : 'Prerequisite'}
+                  </p>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
       </div>

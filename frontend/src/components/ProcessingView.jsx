@@ -1,162 +1,213 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
   CheckCircle2,
   Loader2,
   AlertCircle,
-  Clock,
-  Cpu,
-  Zap,
+  Clock3,
+  Server,
+  FileText,
   Settings2,
+  XCircle,
 } from 'lucide-react';
 import { getApiConnectionHint } from '../api';
 
 const PIPELINE_STEPS = [
   {
-    id: 'parsing',
-    label: 'Parsing Resume & JD',
-    detail: 'LLM extraction identifying unique entities.',
-    duration: 2000,
+    id: 'request',
+    label: 'Validate Inputs',
+    detail: 'Sending the resume and job description to the learning path endpoint.',
+    duration: 1200,
   },
   {
-    id: 'normalisation',
-    label: 'Skill Normalisation',
-    detail: 'O*NET mapping verified for core competencies.',
-    duration: 1800,
+    id: 'parsing',
+    label: 'Parse Documents',
+    detail: 'Extracting structured candidate and role data from both files.',
+    duration: 1500,
   },
   {
     id: 'gap-detection',
-    label: 'Semantic Gap Detection',
-    detail: 'Embedding-based cosine similarity analysis.',
-    duration: 2200,
+    label: 'Detect Skill Gaps',
+    detail: 'Comparing candidate skills with role requirements.',
+    duration: 1700,
   },
   {
     id: 'path-planning',
-    label: 'Adaptive Path Planning',
-    detail: 'Topological sort over skill prerequisite DAG.',
-    duration: 2000,
+    label: 'Build Learning Path',
+    detail: 'Ordering modules around prerequisites and missing skills.',
+    duration: 1600,
   },
   {
     id: 'reasoning',
-    label: 'Reasoning Trace Generation',
-    detail: 'RAG + hallucination guard validation.',
-    duration: 1500,
+    label: 'Prepare Module Insights',
+    detail: 'Generating the reasoning view for each recommended module.',
+    duration: 1800,
   },
 ];
 
-function generateLog(step, status) {
-  const ts = new Date().toLocaleTimeString('en-US', { hour12: false });
-  const messages = {
-    parsing: {
-      start: `[${ts}] PARSER: Initializing multi-format document extractor...`,
-      end: `[${ts}] PARSER: Resume successfully tokenized. Entities extracted.`,
-    },
-    normalisation: {
-      start: `[${ts}] NORMALISER: Loading O*NET canonical taxonomy...`,
-      end: `[${ts}] NORMALISER: Skill mapping verified. Confidence > 0.80.`,
-    },
-    'gap-detection': {
-      start: `[${ts}] GAP ENGINE: Encoding skill vectors via all-MiniLM-L6-v2...`,
-      end: `[${ts}] GAP ENGINE: Cosine similarity matrix computed. Gaps ranked.`,
-    },
-    'path-planning': {
-      start: `[${ts}] PLANNER: Building skill DAG with prerequisite edges...`,
-      end: `[${ts}] PLANNER: Topological sort complete. Learning path generated.`,
-    },
-    reasoning: {
-      start: `[${ts}] RAG: Vector-searching catalog for grounded recommendations...`,
-      end: `[${ts}] GUARD: All module IDs validated. Zero hallucinations detected.`,
-    },
+function createLog(source, message, tone = 'info') {
+  return {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    time: new Date().toLocaleTimeString('en-US', { hour12: false }),
+    source,
+    message,
+    tone,
   };
-  return messages[step]?.[status] || '';
 }
 
-export default function ProcessingView({ onComplete, apiData, error }) {
+function formatElapsed(ms) {
+  const totalSeconds = Math.max(Math.floor(ms / 1000), 0);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+}
+
+export default function ProcessingView({
+  onComplete,
+  apiData,
+  error,
+  status,
+  resumeFileName,
+  jdFileName,
+}) {
   const [currentStep, setCurrentStep] = useState(0);
   const [logs, setLogs] = useState([]);
+  const [elapsedMs, setElapsedMs] = useState(0);
   const logEndRef = useRef(null);
   const hasCompleted = useRef(false);
+  const hasLoggedOutcome = useRef(false);
+  const loggedSteps = useRef(new Set());
+  const startTimeRef = useRef(Date.now());
 
-  // Simulated pipeline progress
+  const appendLog = useCallback((source, message, tone = 'info') => {
+    setLogs((prev) => [...prev, createLog(source, message, tone)]);
+  }, []);
+
   useEffect(() => {
-    if (currentStep >= PIPELINE_STEPS.length) return;
+    if (status !== 'processing') return;
+
+    hasCompleted.current = false;
+    hasLoggedOutcome.current = false;
+    loggedSteps.current = new Set();
+    startTimeRef.current = Date.now();
+    setElapsedMs(0);
+    setCurrentStep(0);
+    setLogs([
+      createLog('CLIENT', 'Analysis started from the web UI.'),
+      createLog(
+        'FILES',
+        `Resume: ${resumeFileName || 'Not provided'} | Job description: ${jdFileName || 'Not provided'}.`
+      ),
+      createLog('API', 'POST /api/learning-path request sent.'),
+    ]);
+  }, [status, resumeFileName, jdFileName]);
+
+  useEffect(() => {
+    if (status !== 'processing') return;
+
+    const timer = setInterval(() => {
+      setElapsedMs(Date.now() - startTimeRef.current);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [status]);
+
+  useEffect(() => {
+    if (status !== 'processing') return;
 
     const step = PIPELINE_STEPS[currentStep];
+    if (!step) return;
 
-    // Add "starting" log
-    setLogs((prev) => [...prev, generateLog(step.id, 'start')]);
+    if (!loggedSteps.current.has(step.id)) {
+      loggedSteps.current.add(step.id);
+      appendLog('STATUS', `Estimated current stage: ${step.label}.`);
+    }
+
+    if (currentStep >= PIPELINE_STEPS.length - 1) return;
 
     const timer = setTimeout(() => {
-      // Add "completed" log
-      setLogs((prev) => [...prev, generateLog(step.id, 'end')]);
-      setCurrentStep((prev) => prev + 1);
+      setCurrentStep((prev) => Math.min(prev + 1, PIPELINE_STEPS.length - 1));
     }, step.duration);
 
     return () => clearTimeout(timer);
-  }, [currentStep]);
+  }, [status, currentStep, appendLog]);
 
-  // Auto-scroll logs
+  useEffect(() => {
+    if (status !== 'success' || hasLoggedOutcome.current) return;
+
+    hasLoggedOutcome.current = true;
+    setElapsedMs(Date.now() - startTimeRef.current);
+    setCurrentStep(PIPELINE_STEPS.length);
+    appendLog('API', 'Analysis completed successfully and results were received.', 'success');
+    appendLog(
+      'RESULT',
+      `${apiData?.steps?.length || 0} modules prepared with ${apiData?.reasoning_traces?.length || 0} reasoning views.`,
+      'success'
+    );
+
+    if (!hasCompleted.current) {
+      hasCompleted.current = true;
+      const timer = setTimeout(() => onComplete(), 900);
+      return () => clearTimeout(timer);
+    }
+  }, [status, apiData, appendLog, onComplete]);
+
+  useEffect(() => {
+    if (status !== 'error' || hasLoggedOutcome.current) return;
+
+    hasLoggedOutcome.current = true;
+    setElapsedMs(Date.now() - startTimeRef.current);
+    appendLog('ERROR', error || 'Analysis failed before results were returned.', 'error');
+  }, [status, error, appendLog]);
+
   useEffect(() => {
     logEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [logs]);
 
-  // When all steps done AND API data has arrived, complete
-  useEffect(() => {
-    if (currentStep >= PIPELINE_STEPS.length && apiData && !hasCompleted.current) {
-      hasCompleted.current = true;
-      const timer = setTimeout(() => onComplete(), 1200);
-      return () => clearTimeout(timer);
-    }
-  }, [currentStep, apiData, onComplete]);
-
-  // Processing metrics (simulated)
-  const queueLoad = Math.min(12 + currentStep * 4, 28);
-  const tokensPerSec = 1240 + currentStep * 82;
-  const estTimeSeconds = Math.max(14 - currentStep * 3, 0);
-
-  const allDone = currentStep >= PIPELINE_STEPS.length;
+  const activeStep = PIPELINE_STEPS[Math.min(currentStep, PIPELINE_STEPS.length - 1)];
+  const allDone = status === 'success';
+  const hasError = status === 'error';
+  const requestStatusLabel = allDone ? 'Completed' : hasError ? 'Stopped' : 'Running';
+  const requestStatusClass = allDone ? 'badge-green' : hasError ? 'badge-red' : 'badge-blue';
 
   return (
     <div className="max-w-6xl mx-auto animate-fade-in">
-      {/* ---- Page Header ---- */}
       <div className="mb-8">
-        <p className="text-xs font-semibold text-accent-purple uppercase tracking-widest mb-2">
-          Phase 5.5 · Live Computation
-        </p>
         <h2 className="text-3xl font-bold text-gray-900 mb-2">
-          Core Intelligence Pipeline
+          Processing Analysis
         </h2>
-        <p className="text-gray-500 text-sm max-w-xl">
-          Synchronizing multi-layer neural architecture for talent matching and
-          trajectory mapping.
+        <p className="text-gray-500 text-sm max-w-2xl">
+          The request stays in this view until the backend returns a result. Stage progress is estimated locally,
+          and errors stop the pipeline immediately instead of continuing to a fake completed state.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        {/* ---- Pipeline Steps (Left 3 cols) ---- */}
         <div className="lg:col-span-3 card">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="font-semibold text-gray-900 flex items-center gap-2">
-              <Settings2 size={18} className="text-brand-600" />
-              Core Intelligence Pipeline
-            </h3>
-            {allDone && !error ? (
-              <span className="badge-green">Complete</span>
-            ) : error ? (
-              <span className="badge-red">Error</span>
-            ) : (
-              <span className="flex items-center gap-1.5 text-xs text-accent-purple font-semibold">
-                <span className="w-2 h-2 bg-accent-purple rounded-full animate-pulse-soft" />
-                Live Computation
-              </span>
-            )}
+          <div className="flex items-center justify-between mb-6 gap-4">
+            <div>
+              <h3 className="font-semibold text-gray-900 flex items-center gap-2">
+                <Settings2 size={18} className="text-brand-600" />
+                Core Intelligence Pipeline
+              </h3>
+              <p className="text-xs text-gray-400 mt-1">
+                {hasError
+                  ? 'Processing stopped after the request failed.'
+                  : allDone
+                    ? 'All stages completed after a successful response.'
+                    : 'Tracking the current stage while the request is in flight.'}
+              </p>
+            </div>
+
+            <span className={requestStatusClass}>{requestStatusLabel}</span>
           </div>
 
           <div className="space-y-2">
             {PIPELINE_STEPS.map((step, idx) => {
-              const isActive = idx === currentStep;
-              const isCompleted = idx < currentStep;
-              const isPending = idx > currentStep;
+              const isCompleted = allDone || idx < currentStep;
+              const isFailed = hasError && idx === currentStep;
+              const isActive = !allDone && !hasError && idx === currentStep;
+              const isPending = !isCompleted && !isFailed && !isActive;
 
               return (
                 <motion.div
@@ -165,13 +216,14 @@ export default function ProcessingView({ onComplete, apiData, error }) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.08 }}
                   className={`flex items-start gap-4 p-4 rounded-xl transition-colors ${
-                    isActive ? 'bg-brand-50/50' : ''
+                    isActive ? 'bg-brand-50/50' : isFailed ? 'bg-red-50/60' : ''
                   }`}
                 >
-                  {/* Step icon */}
                   <div className="mt-0.5 shrink-0">
                     {isCompleted ? (
                       <CheckCircle2 size={22} className="text-emerald-500" />
+                    ) : isFailed ? (
+                      <XCircle size={22} className="text-red-500" />
                     ) : isActive ? (
                       <Loader2 size={22} className="text-brand-600 animate-spin" />
                     ) : (
@@ -179,9 +231,8 @@ export default function ProcessingView({ onComplete, apiData, error }) {
                     )}
                   </div>
 
-                  {/* Step content */}
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-3">
                       <p
                         className={`font-semibold text-sm ${
                           isPending ? 'text-gray-400' : 'text-gray-900'
@@ -194,9 +245,14 @@ export default function ProcessingView({ onComplete, apiData, error }) {
                           Completed
                         </span>
                       )}
+                      {isFailed && (
+                        <span className="text-xs font-semibold text-red-600 uppercase">
+                          Failed
+                        </span>
+                      )}
                       {isActive && (
                         <span className="text-xs font-semibold text-brand-600 uppercase">
-                          Processing
+                          Running
                         </span>
                       )}
                       {isPending && (
@@ -209,14 +265,13 @@ export default function ProcessingView({ onComplete, apiData, error }) {
                       {step.detail}
                     </p>
 
-                    {/* Progress bar for active step */}
                     {isActive && (
                       <div className="w-full h-1 bg-gray-100 rounded-full mt-3 overflow-hidden">
                         <motion.div
-                          className="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full"
-                          initial={{ width: '0%' }}
-                          animate={{ width: '100%' }}
-                          transition={{ duration: step.duration / 1000, ease: 'linear' }}
+                          className="h-full w-2/5 bg-gradient-to-r from-brand-500 to-brand-300 rounded-full"
+                          initial={{ x: '-120%' }}
+                          animate={{ x: '280%' }}
+                          transition={{ duration: 1.2, ease: 'linear', repeat: Infinity }}
                         />
                       </div>
                     )}
@@ -225,13 +280,17 @@ export default function ProcessingView({ onComplete, apiData, error }) {
                         <div className="h-full w-full bg-emerald-500 rounded-full" />
                       </div>
                     )}
+                    {isFailed && (
+                      <div className="w-full h-1 bg-red-100 rounded-full mt-3">
+                        <div className="h-full w-2/5 bg-red-500 rounded-full" />
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               );
             })}
           </div>
 
-          {/* Error display */}
           {error && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -250,75 +309,103 @@ export default function ProcessingView({ onComplete, apiData, error }) {
           )}
         </div>
 
-        {/* ---- Right Column (2 cols) ---- */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Metrics Card */}
           <div className="card-sm">
             <h4 className="font-semibold text-gray-900 text-sm flex items-center gap-2 mb-4">
-              <Cpu size={16} className="text-brand-600" />
-              Processing Metrics
+              <Server size={16} className="text-brand-600" />
+              Request Status
             </h4>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-500">Queue Load</span>
-                <span className="text-sm font-semibold text-gray-900">{queueLoad}%</span>
+            <div className="space-y-3 text-sm">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-gray-500">Status</span>
+                <span className={requestStatusClass}>{requestStatusLabel}</span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-500">Tokens/sec</span>
-                <span className="text-sm font-semibold text-gray-900">
-                  {tokensPerSec.toLocaleString()}
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-gray-500">Current Stage</span>
+                <span className="font-semibold text-gray-900 text-right">
+                  {allDone ? 'Results ready' : activeStep?.label || 'Preparing'}
                 </span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-500">Est. Time Remaining</span>
-                <span className="text-sm font-semibold text-brand-600">
-                  {allDone ? 'Done' : `${estTimeSeconds} seconds`}
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-gray-500 flex items-center gap-1.5">
+                  <Clock3 size={14} />
+                  Elapsed
                 </span>
+                <span className="font-semibold text-gray-900">{formatElapsed(elapsedMs)}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-gray-500">Endpoint</span>
+                <span className="font-mono text-xs text-gray-700">/api/learning-path</span>
+              </div>
+              <div className="pt-3 border-t border-gray-100 space-y-2">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="text-gray-500 flex items-center gap-1.5">
+                    <FileText size={14} />
+                    Resume
+                  </span>
+                  <span className="text-right text-gray-700 text-xs">
+                    {resumeFileName || 'Not attached'}
+                  </span>
+                </div>
+                <div className="flex items-start justify-between gap-3">
+                  <span className="text-gray-500 flex items-center gap-1.5">
+                    <FileText size={14} />
+                    Job Description
+                  </span>
+                  <span className="text-right text-gray-700 text-xs">
+                    {jdFileName || 'Not attached'}
+                  </span>
+                </div>
+                {allDone && (
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-gray-500">Modules Returned</span>
+                    <span className="font-semibold text-gray-900">{apiData?.steps?.length || 0}</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
 
-          {/* System Log */}
           <div className="card-sm !p-0 overflow-hidden">
             <div className="flex items-center justify-between px-4 py-2.5 bg-[#161b22] border-b border-gray-800">
-              <div className="flex items-center gap-2">
-                <div className="flex gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-red-500" />
-                  <span className="w-3 h-3 rounded-full bg-yellow-500" />
-                  <span className="w-3 h-3 rounded-full bg-green-500" />
-                </div>
+              <div className="flex gap-1.5">
+                <span className="w-3 h-3 rounded-full bg-red-500" />
+                <span className="w-3 h-3 rounded-full bg-yellow-500" />
+                <span className="w-3 h-3 rounded-full bg-green-500" />
               </div>
               <span className="text-[10px] text-gray-500 font-mono uppercase">
-                System_Log_v5.5
+                Live_Request_Log
               </span>
             </div>
-            <div className="terminal max-h-64 overflow-y-auto !rounded-none !rounded-b-xl">
-              {logs.map((line, i) => (
+            <div className="terminal max-h-72 overflow-y-auto !rounded-none !rounded-b-xl">
+              {logs.map((log) => (
                 <motion.span
-                  key={i}
+                  key={log.id}
                   className="terminal-line"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                 >
-                  {line.includes('INIT:') || line.includes('Loading') || line.includes('Initializing') || line.includes('Encoding') || line.includes('Building') || line.includes('Vector') ? (
-                    <>
-                      <span className="timestamp">{line.match(/\[.*?\]/)?.[0]}</span>
-                      <span className="label"> {line.replace(/\[.*?\]\s*/, '').split(':')[0]}:</span>
-                      <span> {line.replace(/\[.*?\]\s*/, '').split(':').slice(1).join(':')}</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="timestamp">{line.match(/\[.*?\]/)?.[0]}</span>
-                      <span className="label"> {line.replace(/\[.*?\]\s*/, '').split(':')[0]}:</span>
-                      <span> {line.replace(/\[.*?\]\s*/, '').split(':').slice(1).join(':')}</span>
-                    </>
-                  )}
+                  <span className="timestamp">[{log.time}]</span>
+                  <span
+                    className={`label ${
+                      log.tone === 'error'
+                        ? '!text-red-400'
+                        : log.tone === 'success'
+                          ? '!text-emerald-400'
+                          : ''
+                    }`}
+                  >
+                    {' '}
+                    {log.source}:
+                  </span>
+                  <span> {log.message}</span>
                 </motion.span>
               ))}
-              {!allDone && (
+              {status === 'processing' && (
                 <span className="terminal-line animate-pulse-soft">
-                  <span className="timestamp">{'>'}</span>
-                  <span> _</span>
+                  <span className="timestamp">[live]</span>
+                  <span className="label"> STATUS:</span>
+                  <span> Waiting for the backend response...</span>
                 </span>
               )}
               <div ref={logEndRef} />

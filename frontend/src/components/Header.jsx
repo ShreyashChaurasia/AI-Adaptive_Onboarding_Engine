@@ -1,25 +1,27 @@
 import React from 'react';
-import { Bell, Settings, User } from 'lucide-react';
 
-export default function Header({ candidateName, roleTitle }) {
+const VIEW_TITLES = {
+  upload: 'Start Analysis',
+  processing: 'Processing',
+  'gap-analysis': 'Gap Analysis',
+  pathway: 'Learning Pathway',
+  reasoning: 'Module Insight',
+};
+
+export default function Header({ candidateName, roleTitle, currentView }) {
   return (
-    <header className="h-16 bg-white border-b border-gray-100 flex items-center justify-between px-6 lg:px-8 shrink-0">
-      {/* Left — Nav links */}
-      <nav className="flex items-center gap-8">
-        <a href="#" className="text-sm font-semibold text-gray-900 hover:text-brand-600 transition-colors">
-          Projects
-        </a>
-        <a href="#" className="text-sm font-medium text-gray-500 hover:text-brand-600 transition-colors">
-          Analytics
-        </a>
-        <a href="#" className="text-sm font-medium text-gray-500 hover:text-brand-600 transition-colors">
-          Archive
-        </a>
-      </nav>
+    <header className="min-h-16 bg-white border-b border-gray-100 flex items-center justify-between gap-4 px-6 py-3 lg:px-8 shrink-0">
+      <div>
+        <p className="text-sm font-semibold text-gray-900">
+          {VIEW_TITLES[currentView] || 'Onboarding Engine'}
+        </p>
+        <p className="text-xs text-gray-400 mt-0.5">
+          Adaptive onboarding workflow
+        </p>
+      </div>
 
-      {/* Center — Context info */}
       {(candidateName || roleTitle) && (
-        <div className="hidden md:flex items-center gap-2 text-xs text-gray-400">
+        <div className="hidden md:flex items-center gap-2 text-xs text-gray-400 flex-wrap justify-end">
           {candidateName && (
             <span className="bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full font-medium">
               {candidateName}
@@ -35,19 +37,6 @@ export default function Header({ candidateName, roleTitle }) {
           )}
         </div>
       )}
-
-      {/* Right — Actions */}
-      <div className="flex items-center gap-3">
-        <button className="w-9 h-9 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-500 hover:text-gray-700 transition-colors">
-          <Bell size={18} />
-        </button>
-        <button className="w-9 h-9 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-500 hover:text-gray-700 transition-colors">
-          <Settings size={18} />
-        </button>
-        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-accent-purple flex items-center justify-center ml-1">
-          <User size={16} className="text-white" />
-        </div>
-      </div>
     </header>
   );
 }

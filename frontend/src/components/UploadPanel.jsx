@@ -63,9 +63,6 @@ export default function UploadPanel({
     <div className="max-w-6xl mx-auto animate-fade-in">
       {/* ---- Page Header ---- */}
       <div className="mb-8">
-        <p className="text-xs font-semibold text-brand-600 uppercase tracking-widest mb-2">
-          Phase 5.1 · Source Data Acquisition
-        </p>
         <h2 className="text-3xl font-bold text-gray-900 mb-2">Talent Alignment</h2>
         <p className="text-gray-500 text-sm max-w-xl">
           Upload the candidate's resume and the target job description to begin

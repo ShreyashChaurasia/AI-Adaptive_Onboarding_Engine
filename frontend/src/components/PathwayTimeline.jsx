@@ -44,9 +44,6 @@ export default function PathwayTimeline({ data, onOpenReasoning }) {
       {/* ---- Page Header ---- */}
       <div className="flex items-start justify-between mb-8">
         <div>
-          <p className="text-xs font-semibold text-accent-teal uppercase tracking-widest mb-2">
-            Phase 5.3 · Adaptive Learning Path
-          </p>
           <h2 className="text-3xl font-bold text-gray-900 mb-2">
             Learning Pathway
           </h2>

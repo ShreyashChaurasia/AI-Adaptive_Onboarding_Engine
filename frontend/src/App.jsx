@@ -24,6 +24,7 @@ export default function App() {
   const [completedViews, setCompletedViews] = useState([]);
   const [apiData, setApiData] = useState(null);
   const [error, setError] = useState(null);
+  const [analysisStatus, setAnalysisStatus] = useState('idle');
   const [selectedModule, setSelectedModule] = useState(null);
 
   // Files selected by user
@@ -41,28 +42,33 @@ export default function App() {
   const handleStartAnalysis = useCallback(async (resume, jd) => {
     setResumeFile(resume);
     setJdFile(jd);
+    setApiData(null);
     setError(null);
-    markComplete(VIEWS.UPLOAD);
+    setAnalysisStatus('processing');
+    setCompletedViews([VIEWS.UPLOAD]);
+    setSelectedModule(null);
     setCurrentView(VIEWS.PROCESSING);
 
     try {
       const data = await analyzeLearningPath(resume, jd);
       setApiData(data);
+      setAnalysisStatus('success');
     } catch (err) {
       console.error('Analysis failed:', err);
       setError(err.message);
+      setAnalysisStatus('error');
       // Stay on processing view — it will show the error
     }
-  }, [markComplete]);
+  }, []);
 
   /**
    * Processing view completed — move to gap analysis (or show error).
    */
   const handleProcessingComplete = useCallback(() => {
-    if (error) return; // stay on processing view
+    if (analysisStatus !== 'success') return;
     markComplete(VIEWS.PROCESSING);
     setCurrentView(VIEWS.GAP_ANALYSIS);
-  }, [error, markComplete]);
+  }, [analysisStatus, markComplete]);
 
   const handleViewGapAnalysis = useCallback(() => {
     setCurrentView(VIEWS.GAP_ANALYSIS);
@@ -88,6 +94,7 @@ export default function App() {
     setCompletedViews([]);
     setApiData(null);
     setError(null);
+    setAnalysisStatus('idle');
     setSelectedModule(null);
     setResumeFile(null);
     setJdFile(null);
@@ -120,6 +127,9 @@ export default function App() {
             onComplete={handleProcessingComplete}
             apiData={apiData}
             error={error}
+            status={analysisStatus}
+            resumeFileName={resumeFile?.name}
+            jdFileName={jdFile?.name}
           />
         );
 
@@ -166,6 +176,7 @@ export default function App() {
         <Header
           candidateName={apiData?.candidate_name}
           roleTitle={apiData?.role_title}
+          currentView={currentView}
         />
 
         <main className="flex-1 overflow-y-auto p-6 lg:p-8">

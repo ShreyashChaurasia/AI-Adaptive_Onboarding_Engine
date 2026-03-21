@@ -30,12 +30,70 @@ def call_llm(
     Returns:
         The model's response as a plain string.
     """
-    if LLM_PROVIDER == "ollama":
+    if LLM_PROVIDER == "mock":
+        return _call_mock(prompt, json_mode)
+    elif LLM_PROVIDER == "ollama":
         return _call_ollama(prompt, system_prompt, json_mode)
     elif LLM_PROVIDER == "openai":
         return _call_openai(prompt, system_prompt, json_mode)
     else:
         raise ValueError(f"Unsupported LLM provider: {LLM_PROVIDER}")
+
+
+# ---------------------------------------------------------------------------
+# Mock (for testing/verification)
+# ---------------------------------------------------------------------------
+
+def _call_mock(prompt: str, json_mode: bool = False) -> str:
+    """Returns static JSON responses for verification."""
+    lower_prompt = prompt.lower()
+    
+    if "resume" in lower_prompt:
+        return json.dumps({
+            "name": "Priya Sharma",
+            "skills": [
+                {"name": "Python", "years": 3, "level": "intermediate"},
+                {"name": "SQL", "years": 3, "level": "intermediate"},
+                {"name": "Machine Learning", "years": 2, "level": "intermediate"}
+            ],
+            "education": [{"degree": "B.Tech", "field": "Computer Science", "year": 2020}],
+            "certifications": ["AWS Cloud Practitioner"],
+            "previous_titles": ["Data Scientist", "Junior Data Analyst"]
+        })
+    elif "job description" in lower_prompt:
+        return json.dumps({
+            "role_title": "ML Engineer",
+            "domain": "technical",
+            "required_skills": ["Python", "Machine Learning", "Docker", "Kubernetes"],
+            "preferred_skills": ["SQL", "FastAPI", "NLP"],
+            "seniority": "mid",
+            "certifications_required": []
+        })
+    elif "reasoning" in lower_prompt or "trace" in lower_prompt:
+        # Extract module info from prompt if possible (for realism)
+        import re
+        module_id_match = re.search(r"\[(MOD-\d{3})\]", prompt)
+        module_title_match = re.search(r"\] (.*)\n", prompt)
+        skill_match = re.search(r"STEP \d+: (.*)\n", prompt)
+        
+        module_id = module_id_match.group(1) if module_id_match else "MOD-001"
+        module_title = module_title_match.group(1).strip() if module_title_match else "Core Skills Training"
+        skill = skill_match.group(1).strip() if skill_match else "Python"
+        
+        return json.dumps({
+            "module_id": module_id,
+            "module_title": module_title,
+            "gap_identified": skill,
+            "gap_score": 0.8,
+            "is_direct_gap": True,
+            "why_included": f"This module directly addresses the requirement for {skill} mastery.",
+            "prerequisites_satisfied": [],
+            "prerequisites_missing": [],
+            "estimated_hours": 10,
+            "catalog_source": module_id
+        })
+    
+    return "{}"
 
 
 # ---------------------------------------------------------------------------

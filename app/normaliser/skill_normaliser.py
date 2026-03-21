@@ -88,6 +88,7 @@ def normalise(raw_skill: str, threshold: float = DEFAULT_THRESHOLD) -> Dict[str,
             "confidence": round(best_score, 3),
             "domain": matched.get("domain", ""),
             "category": matched.get("category", ""),
+            "importance": float(matched.get("importance_score", 0.0)),
         }
 
     return {
@@ -135,6 +136,7 @@ def normalise_many(
                 "confidence": round(best_score, 3),
                 "domain": matched.get("domain", ""),
                 "category": matched.get("category", ""),
+                "importance": float(matched.get("importance_score", 0.0)),
             })
         else:
             results.append({
@@ -143,6 +145,7 @@ def normalise_many(
                 "confidence": 0.0,
                 "domain": "",
                 "category": "",
+                "importance": 0.0,
             })
 
     return results
@@ -167,5 +170,6 @@ def normalise_candidate_skills(
             "confidence": norm["confidence"],
             "domain": norm["domain"],
             "category": norm["category"],
+            "importance": norm.get("importance", 0.0),
         })
     return enriched

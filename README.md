@@ -16,6 +16,19 @@
 
 ---
 
+## Demo & Presentation
+
+<div align="center">
+
+| Resource | Description | Access |
+|---|---|---|
+| **Demo Video** | End-to-end walkthrough of the product flow, analysis pipeline, and generated learning pathway | [Watch on Google Drive](https://drive.google.com/file/d/14vJTgAF032mloYnIeWyrEe9KVX7EBYc3/view) |
+| **Hackathon Deck** | Official presentation deck prepared for the IISc / ARTPARK hackathon submission | [Open PowerPoint Deck](./docs/presentation/IISc_Hackathon_PPT.pptx) |
+
+</div>
+
+---
+
 ## What Is This?
 
 The **AI-Adaptive Onboarding Engine** is an end-to-end AI pipeline that takes a new hire's **resume** and a **job description**, identifies *exactly* which skills are missing, and produces a **personalised, prerequisite-aware learning pathway** — covering only what the candidate needs to learn.

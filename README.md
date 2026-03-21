@@ -14,6 +14,22 @@ Built for the **ARTPARK CodeForge Hackathon**.
 
 ---
 
+## Skill-Gap Analysis Logic
+
+The engine runs a five-stage pipeline:
+
+1. **Document Parsing** -- An LLM extracts structured data from the resume (skills, experience levels, education, certifications) and job description (required skills, preferred skills, domain, seniority). Supports PDF, DOCX, and TXT inputs.
+
+2. **Skill Normalisation** -- Raw skill names from both documents are mapped to a canonical O\*NET taxonomy using `all-MiniLM-L6-v2` sentence embeddings and cosine similarity (threshold: 0.80). This prevents false gaps caused by vocabulary differences (e.g., "K8s" vs. "Kubernetes").
+
+3. **Gap Detection and Ranking** -- Normalised candidate skills are compared against role requirements using embedding similarity. Skills below the match threshold (0.75) are flagged as gaps. Each gap is scored using a weighted formula that considers whether the skill is required or preferred (50%), the severity of the gap (30%), and how many downstream skills depend on it in the prerequisite graph (20%).
+
+4. **Adaptive Path Planning** -- Gap skills are placed into a domain-specific prerequisite DAG (directed acyclic graph) built with NetworkX. The algorithm expands each gap by finding all missing ancestor prerequisites, removes skills the candidate already has, and applies topological sort to produce a valid learning order. Each skill is then matched to the best course module from the catalog using embedding similarity.
+
+5. **RAG Grounding and Reasoning** -- A FAISS-indexed vector search retrieves relevant catalog modules as LLM context, ensuring recommendations reference only verified content. A hallucination guard validates that every cited module ID exists in the catalog. Each module in the final pathway includes a structured reasoning trace explaining why it was selected.
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -24,6 +40,41 @@ Built for the **ARTPARK CodeForge Hackathon**.
 | Backend | FastAPI, NetworkX, Pydantic |
 | Frontend | React, Tailwind CSS, Vite |
 | Containerisation | Docker, Docker Compose |
+
+---
+
+## Dependencies
+
+### Python (Backend)
+
+| Package | Purpose |
+|---|---|
+| fastapi | Web framework for API endpoints |
+| uvicorn | ASGI server |
+| python-multipart | File upload handling |
+| python-dotenv | Environment variable management |
+| sentence-transformers | Skill embedding and similarity matching |
+| faiss-cpu | Vector search for RAG retrieval |
+| ollama | Local LLM client (Llama 3) |
+| PyMuPDF | PDF text extraction |
+| python-docx | DOCX text extraction |
+| networkx | Skill prerequisite graph (DAG) |
+| pydantic | Data validation and schemas |
+| numpy | Numerical operations |
+| pandas | Data processing |
+| pytest | Test framework |
+| httpx | Async HTTP client for testing |
+
+### Frontend
+
+| Package | Purpose |
+|---|---|
+| react | UI framework |
+| react-dom | React DOM rendering |
+| lucide-react | Icon library |
+| framer-motion | Animations and transitions |
+| tailwindcss | Utility-first CSS framework |
+| vite | Build tool and dev server |
 
 ---
 
